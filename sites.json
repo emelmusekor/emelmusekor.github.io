@@ -152,5 +152,15 @@
   "type": "game",
   "url": "https://emelmusekor.github.io/robot-courier/",
   "img": "shots/robot-courier.webp"
+ },
+ {
+  "id": "korea-delivery",
+  "title": "전국 한 바퀴 택배왕",
+  "line": "우리나라 지도 위에서 주문서를 읽고 알맞은 시·도로 달려가는 택배 배달 게임 (지도 읽기·국토)",
+  "grade": "4~5학년",
+  "subject": "사회",
+  "type": "game",
+  "url": "https://emelmusekor.github.io/korea-delivery/",
+  "img": "shots/korea-delivery.webp"
  }
 ]

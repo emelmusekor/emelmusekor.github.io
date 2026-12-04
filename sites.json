@@ -464,5 +464,16 @@
   "group": "실험·옛 작업",
   "url": "https://emelmusekor.github.io/260101_mathquiz/",
   "img": "shots/mathquiz.webp"
+ },
+ {
+  "id": "word-defense",
+  "title": "워드 디펜스",
+  "line": "낱말을 맞혀 포탑을 세우고 마을을 지키는 게임",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/word-defense/",
+  "img": "shots/word-defense.webp"
  }
 ]

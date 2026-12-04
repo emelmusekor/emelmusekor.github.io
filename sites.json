@@ -162,5 +162,15 @@
   "type": "game",
   "url": "https://emelmusekor.github.io/korea-delivery/",
   "img": "shots/korea-delivery.webp"
+ },
+ {
+  "id": "sentence-train",
+  "title": "문장 기차",
+  "line": "낱말 객차를 순서대로 이어 정차 시간 안에 문장 기차를 출발시키는 퍼즐 게임 (단원마다 7판·노선도 12역·기차 꾸미기)",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "url": "https://emelmusekor.github.io/sentence-train/",
+  "img": "shots/sentence-train.webp"
  }
 ]

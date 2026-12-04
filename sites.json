@@ -182,5 +182,15 @@
   "type": "game",
   "url": "https://emelmusekor.github.io/word-catch/",
   "img": "shots/word-catch.webp"
+ },
+ {
+  "id": "talk-diner",
+  "title": "톡톡 영어 식당",
+  "line": "손님이 영어로 묻거나 말하면 기다림 막대가 닳기 전에 알맞은 답을 골라 응대하는 식당 게임",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "url": "https://emelmusekor.github.io/talk-diner/",
+  "img": "shots/talk-diner.webp"
  }
 ]

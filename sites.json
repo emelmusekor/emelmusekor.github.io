@@ -142,5 +142,15 @@
   "type": "game",
   "url": "https://emelmusekor.github.io/math-island/",
   "img": "shots/math-island.webp"
+ },
+ {
+  "id": "robot-courier",
+  "title": "로봇 택배 코딩",
+  "line": "명령 블록(순차·반복·선택·함수)으로 로봇을 짜서 순찰봇을 피해 택배를 배달하는 코딩 퍼즐 게임 (30단계)",
+  "grade": "5~6학년",
+  "subject": "코딩/AI",
+  "type": "game",
+  "url": "https://emelmusekor.github.io/robot-courier/",
+  "img": "shots/robot-courier.webp"
  }
 ]

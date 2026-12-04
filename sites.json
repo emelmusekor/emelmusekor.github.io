@@ -172,5 +172,15 @@
   "type": "game",
   "url": "https://emelmusekor.github.io/sentence-train/",
   "img": "shots/sentence-train.webp"
+ },
+ {
+  "id": "word-catch",
+  "title": "워드 캐치!",
+  "line": "떨어지는 풍선 중 맞는 낱말·문장을 바구니로 받는 영어 액션 게임 (단원별 7판, 보스·콤보·스티커)",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "url": "https://emelmusekor.github.io/word-catch/",
+  "img": "shots/word-catch.webp"
  }
 ]

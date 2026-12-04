@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>emelmuse · 수업에서 쓰는 게임과 자료</title>
+<meta name="description" content="수업에서 쓰는 게임과 자료">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2330;--sub:#5b6676;--line:#e1e5eb;--accent:#1f5fbf;--accent-ink:#fff;--chip:#fff;--shadow:0 1px 2px rgba(20,30,50,.06),0 4px 14px rgba(20,30,50,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf2;--sub:#98a3b3;--line:#2b3340;--accent:#6aa3ff;--accent-ink:#0b1220;--chip:#1b212a;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:44px;padding-bottom:36px}
+.who{font-size:14px;color:var(--sub);letter-spacing:.02em;margin:0 0 6px}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.25;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{margin:10px 0 0;color:var(--sub)}
+main{padding:28px 0 56px}
+.filters{display:grid;gap:10px;margin-bottom:26px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row b{font-size:13px;font-weight:500;color:var(--sub);min-width:38px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip small{opacity:.65;margin-left:4px;font-size:12px}
+h2{font-size:15px;font-weight:700;margin:0 0 14px;color:var(--sub)}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.tags span{border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.card h3{margin:0;font-size:17px;line-height:1.35;font-weight:700}
+.card p{margin:0;font-size:14px;color:var(--sub);flex:1}
+.open{margin-top:8px;font-size:14px;font-weight:500;color:var(--accent)}
+.feat .card h3{font-size:20px}
+.feat .card p{font-size:15px}
+.empty{color:var(--sub);padding:30px 0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--sub)}
+footer a{color:var(--sub)}
+@media(max-width:720px){.feat{grid-template-columns:1fr}.wrap{padding:0 16px}header .wrap{padding-top:30px;padding-bottom:26px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="who">emelmuse</p>
+  <h1>수업에서 쓰는 게임과 자료</h1>
+</div></header>
+<main class="wrap">
+  <div class="filters" id="filters"></div>
+  <section id="featWrap"><h2>대표</h2><div class="feat" id="feat"></div></section>
+  <section><h2 id="listTitle">전체</h2><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>해당하는 항목이 없습니다.</p></section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/emelmusekor">github.com/emelmusekor</a></div></footer>
+<script>
+(function(){
+  var SUBJ=['영어','국어','수학','과학','사회','안전','코딩/AI','기타'];
+  var TYPES={game:'수업용 게임',site:'자료 사이트'};
+  var data=[],f={subject:'전체',type:'전체'};
+  var $=function(i){return document.getElementById(i)};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function card(d,lazy){
+    return '<a class="card" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+
+      '<img src="'+esc(d.img)+'" alt="'+esc(d.title)+' 화면" width="960" height="540"'+(lazy?' loading="lazy"':'')+'>'+
+      '<div class="body"><div class="tags"><span>'+esc(d.subject)+'</span><span>'+esc(TYPES[d.type]||d.type)+'</span><span>'+esc(d.grade)+'</span></div>'+
+      '<h3>'+esc(d.title)+'</h3><p>'+esc(d.line)+'</p><span class="open">열기 &rarr;</span></div></a>';
+  }
+  function count(k,v){return data.filter(function(d){return d[k]===v}).length}
+  function chips(){
+    var subs=SUBJ.filter(function(s){return count('subject',s)>0});
+    var h='<div class="row"><b>교과</b>'+['전체'].concat(subs).map(function(s){return btn('subject',s,s==='전체'?data.length:count('subject',s))}).join('')+'</div>';
+    var ts=Object.keys(TYPES).filter(function(t){return count('type',t)>0});
+    h+='<div class="row"><b>종류</b>'+['전체'].concat(ts).map(function(t){return btn('type',t,t==='전체'?data.length:count('type',t))}).join('')+'</div>';
+    $('filters').innerHTML=h;
+  }
+  function btn(k,v,n){var lab=k==='type'&&v!=='전체'?TYPES[v]:v;return '<button class="chip" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+(f[k]===v)+'">'+esc(lab)+'<small>'+n+'</small></button>'}
+  function render(){
+    var all=f.subject==='전체'&&f.type==='전체';
+    var feat=data.filter(function(d){return d.featured});
+    var list=data.filter(function(d){return (f.subject==='전체'||d.subject===f.subject)&&(f.type==='전체'||d.type===f.type)});
+    if(all){list=list.filter(function(d){return !d.featured})}
+    $('featWrap').hidden=!all||!feat.length;
+    $('feat').innerHTML=feat.map(function(d){return card(d,false)}).join('');
+    $('grid').innerHTML=list.map(function(d){return card(d,true)}).join('');
+    $('listTitle').textContent=all?'더 보기':'목록';
+    $('empty').hidden=list.length>0;
+    $('listTitle').parentNode.hidden=all&&!list.length;
+    chips();
+  }
+  $('filters').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    f[b.dataset.k]=b.dataset.v;render();
+  });
+  fetch('sites.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){data=j;render()})
+  .catch(function(){$('empty').hidden=false;$('empty').textContent='목록을 불러오지 못했습니다.'});
+})();
+</script>
+</body>
+</html>

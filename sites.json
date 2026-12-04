@@ -1,0 +1,15 @@
+[
+  {"id":"english3d-l1","title":"영어 3D 학교","line":"친구와 함께 걸으며 영어로 말하고 미션을 해결하는 3D 영어 수업.","grade":"초6","subject":"영어","type":"game","url":"https://emelmusekor.github.io/english3d-l1/","img":"shots/english3d-l1.webp","featured":true},
+  {"id":"safety3d","title":"현장체험 안전 길잡이 3D","line":"지하철과 길을 미리 걸어 보며 안전 수칙을 익히는 체험학습 길잡이.","grade":"초등","subject":"안전","type":"game","url":"https://emelmusekor.github.io/safety3d/","img":"shots/safety3d.webp","featured":true},
+  {"id":"semmoru-ride","title":"별빛 라이더","line":"동네를 자전거로 달리며 별빛을 모으고 퀴즈를 푸는 3D 안전 게임.","grade":"초등","subject":"안전","type":"game","url":"https://emelmusekor.github.io/semmoru-ride/","img":"shots/semmoru-ride.webp","featured":true},
+  {"id":"red-sol","title":"RED SOL","line":"화성에서 혼자 살아남아 집으로 돌아가는 과학 생존 이야기.","grade":"초5~중","subject":"과학","type":"game","url":"https://red-sol.pages.dev","img":"shots/red-sol.webp","featured":true},
+  {"id":"english3d-g4","title":"영어 3D 마을","line":"마을을 돌아다니며 사람들과 영어로 인사하고 대화하는 3D 영어 게임.","grade":"초4","subject":"영어","type":"game","url":"https://emelmusekor.github.io/english3d-g4/","img":"shots/english3d-g4.webp"},
+  {"id":"giant-planets","title":"외행성 탐사","line":"해왕성·토성의 대기 속으로 내려가 자원을 모으는 탐사 게임.","grade":"초6~중","subject":"과학","type":"game","url":"https://giant-planets.pages.dev","img":"shots/giant-planets.webp"},
+  {"id":"domo-hokkaido","title":"도모! 홋카이도","line":"라멘 가게를 찾아다니며 일본 홋카이도를 여행하는 힐링 아케이드.","grade":"초등","subject":"사회","type":"game","url":"https://domo-hokkaido.pages.dev","img":"shots/domo-hokkaido.webp"},
+  {"id":"malbeot","title":"말벗","line":"영어·일본어·중국어를 하루 20분씩 친구와 함께 배우는 언어 게임.","grade":"초·중","subject":"영어","type":"game","url":"https://emelmusekor.github.io/malbeot/","img":"shots/malbeot.webp"},
+  {"id":"gugeo-ragdoll","title":"국어랙돌","line":"말하고 고쳐 쓰며 공부하는 국어 학습 사이트.","grade":"초~고","subject":"국어","type":"site","url":"https://emelmusekor.github.io/gugeo-ragdoll/","img":"shots/gugeo-ragdoll.webp"},
+  {"id":"ged-interactive","title":"비버의 열매 고르기","line":"기준선을 옮기며 열매를 나누는 조작형 컴퓨팅 사고 과제.","grade":"초등","subject":"코딩/AI","type":"site","url":"https://emelmusekor.github.io/ged-interactive/","img":"shots/ged-interactive.webp"},
+  {"id":"vibecoding-basics","title":"바이브코딩 기초","line":"파일 한 장이 움직이는 길을 따라 컴퓨터 기초를 정리한 페이지.","grade":"교사","subject":"코딩/AI","type":"site","url":"https://emelmusekor.github.io/vibecoding-basics/","img":"shots/vibecoding-basics.webp"},
+  {"id":"neobank-finance","title":"경제·금융 기초와 네오뱅크","line":"저축·신용·세금의 기초와 교실 화폐 네오뱅크 사용법.","grade":"교사","subject":"사회","type":"site","url":"https://emelmusekor.github.io/neobank-finance/","img":"shots/neobank-finance.webp"},
+  {"id":"saessak-archive","title":"디지털새싹 아카이브","line":"현직 교사가 운영한 SW·AI 교육 프로그램과 자료실.","grade":"교사·학생","subject":"코딩/AI","type":"site","url":"https://emelmusekor.github.io/saessak-archive/","img":"shots/saessak-archive.webp"}
+]

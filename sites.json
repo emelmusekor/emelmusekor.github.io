@@ -8,7 +8,8 @@
   "type": "game",
   "url": "https://emelmusekor.github.io/english3d-l1/",
   "img": "shots/english3d-l1.webp",
-  "featured": true
+  "featured": true,
+  "group": "수업 게임"
  },
  {
   "id": "safety3d",
@@ -19,7 +20,8 @@
   "type": "game",
   "url": "https://emelmusekor.github.io/safety3d/",
   "img": "shots/safety3d.webp",
-  "featured": true
+  "featured": true,
+  "group": "수업 게임"
  },
  {
   "id": "semmoru-ride",
@@ -30,7 +32,8 @@
   "type": "game",
   "url": "https://emelmusekor.github.io/semmoru-ride/",
   "img": "shots/semmoru-ride.webp",
-  "featured": true
+  "featured": true,
+  "group": "수업 게임"
  },
  {
   "id": "red-sol",
@@ -41,7 +44,8 @@
   "type": "game",
   "url": "https://red-sol.pages.dev",
   "img": "shots/red-sol.webp",
-  "featured": true
+  "featured": true,
+  "group": "게임"
  },
  {
   "id": "english3d-g4",
@@ -51,7 +55,8 @@
   "subject": "영어",
   "type": "game",
   "url": "https://emelmusekor.github.io/english3d-g4/",
-  "img": "shots/english3d-g4.webp"
+  "img": "shots/english3d-g4.webp",
+  "group": "수업 게임"
  },
  {
   "id": "giant-planets",
@@ -61,7 +66,8 @@
   "subject": "과학",
   "type": "game",
   "url": "https://giant-planets.pages.dev",
-  "img": "shots/giant-planets.webp"
+  "img": "shots/giant-planets.webp",
+  "group": "게임"
  },
  {
   "id": "domo-hokkaido",
@@ -71,7 +77,8 @@
   "subject": "사회",
   "type": "game",
   "url": "https://domo-hokkaido.pages.dev",
-  "img": "shots/domo-hokkaido.webp"
+  "img": "shots/domo-hokkaido.webp",
+  "group": "게임"
  },
  {
   "id": "malbeot",
@@ -81,17 +88,19 @@
   "subject": "영어",
   "type": "game",
   "url": "https://emelmusekor.github.io/malbeot/",
-  "img": "shots/malbeot.webp"
+  "img": "shots/malbeot.webp",
+  "group": "수업 게임"
  },
  {
-  "id": "gugeo-ragdoll",
-  "title": "국어랙돌",
-  "line": "말하고 고쳐 쓰며 공부하는 국어 학습 사이트.",
+  "id": "korean-hani",
+  "title": "국어하니",
+  "line": "면접과 말하기 장면을 연습하는 국어 웹앱.",
   "grade": "초~고",
   "subject": "국어",
   "type": "site",
-  "url": "https://emelmusekor.github.io/gugeo-ragdoll/",
-  "img": "shots/gugeo-ragdoll.webp"
+  "url": "https://korean-hani.pages.dev/",
+  "img": "shots/korean-hani.webp",
+  "group": "교육용 웹앱"
  },
  {
   "id": "ged-interactive",
@@ -101,7 +110,8 @@
   "subject": "코딩/AI",
   "type": "site",
   "url": "https://emelmusekor.github.io/ged-interactive/",
-  "img": "shots/ged-interactive.webp"
+  "img": "shots/ged-interactive.webp",
+  "group": "교육용 웹앱"
  },
  {
   "id": "vibecoding-basics",
@@ -111,7 +121,8 @@
   "subject": "코딩/AI",
   "type": "site",
   "url": "https://emelmusekor.github.io/vibecoding-basics/",
-  "img": "shots/vibecoding-basics.webp"
+  "img": "shots/vibecoding-basics.webp",
+  "group": "자료 사이트"
  },
  {
   "id": "neobank-finance",
@@ -121,7 +132,8 @@
   "subject": "사회",
   "type": "site",
   "url": "https://emelmusekor.github.io/neobank-finance/",
-  "img": "shots/neobank-finance.webp"
+  "img": "shots/neobank-finance.webp",
+  "group": "자료 사이트"
  },
  {
   "id": "saessak-archive",
@@ -131,7 +143,8 @@
   "subject": "코딩/AI",
   "type": "site",
   "url": "https://emelmusekor.github.io/saessak-archive/",
-  "img": "shots/saessak-archive.webp"
+  "img": "shots/saessak-archive.webp",
+  "group": "자료 사이트"
  },
  {
   "id": "math-island",
@@ -141,7 +154,8 @@
   "subject": "수학",
   "type": "game",
   "url": "https://emelmusekor.github.io/math-island/",
-  "img": "shots/math-island.webp"
+  "img": "shots/math-island.webp",
+  "group": "수업 게임"
  },
  {
   "id": "robot-courier",
@@ -151,7 +165,8 @@
   "subject": "코딩/AI",
   "type": "game",
   "url": "https://emelmusekor.github.io/robot-courier/",
-  "img": "shots/robot-courier.webp"
+  "img": "shots/robot-courier.webp",
+  "group": "수업 게임"
  },
  {
   "id": "korea-delivery",
@@ -161,7 +176,8 @@
   "subject": "사회",
   "type": "game",
   "url": "https://emelmusekor.github.io/korea-delivery/",
-  "img": "shots/korea-delivery.webp"
+  "img": "shots/korea-delivery.webp",
+  "group": "수업 게임"
  },
  {
   "id": "sentence-train",
@@ -171,7 +187,8 @@
   "subject": "영어",
   "type": "game",
   "url": "https://emelmusekor.github.io/sentence-train/",
-  "img": "shots/sentence-train.webp"
+  "img": "shots/sentence-train.webp",
+  "group": "수업 게임"
  },
  {
   "id": "word-catch",
@@ -181,7 +198,8 @@
   "subject": "영어",
   "type": "game",
   "url": "https://emelmusekor.github.io/word-catch/",
-  "img": "shots/word-catch.webp"
+  "img": "shots/word-catch.webp",
+  "group": "수업 게임"
  },
  {
   "id": "talk-diner",
@@ -191,7 +209,8 @@
   "subject": "영어",
   "type": "game",
   "url": "https://emelmusekor.github.io/talk-diner/",
-  "img": "shots/talk-diner.webp"
+  "img": "shots/talk-diner.webp",
+  "group": "수업 게임"
  },
  {
   "id": "card-battle",
@@ -201,6 +220,249 @@
   "subject": "영어",
   "type": "game",
   "url": "https://emelmusekor.github.io/card-battle/",
-  "img": "shots/card-battle.webp"
+  "img": "shots/card-battle.webp",
+  "group": "수업 게임"
+ },
+ {
+  "id": "word-quest",
+  "title": "워드 퀘스트",
+  "line": "영어 낱말로 모험하는 게임",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/word-quest/",
+  "img": "shots/word-quest.webp"
+ },
+ {
+  "id": "word-fishing",
+  "title": "영어 낚시터",
+  "line": "낱말을 맞혀 물고기를 낚는 게임",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/word-fishing/",
+  "img": "shots/word-fishing.webp"
+ },
+ {
+  "id": "word-run",
+  "title": "낱말 달리기",
+  "line": "달리며 맞는 낱말을 고르는 게임",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/word-run/",
+  "img": "shots/word-run.webp"
+ },
+ {
+  "id": "spell-maze",
+  "title": "스펠링 미로",
+  "line": "철자를 따라 미로를 빠져나가는 게임",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/spell-maze/",
+  "img": "shots/spell-maze.webp"
+ },
+ {
+  "id": "dice-trip",
+  "title": "주사위 영어 여행",
+  "line": "주사위를 굴리며 영어 문장을 익히는 여행",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/dice-trip/",
+  "img": "shots/dice-trip.webp"
+ },
+ {
+  "id": "circuit-rescue",
+  "title": "번쩍! 회로 구조대",
+  "line": "회로를 이어 마을에 불을 켜는 게임",
+  "grade": "",
+  "subject": "과학",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/circuit-rescue/",
+  "img": "shots/circuit-rescue.webp"
+ },
+ {
+  "id": "play",
+  "title": "수업 게임 허브",
+  "line": "이번 주 영어 게임을 고르는 학생용 허브",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/play/",
+  "img": "shots/play.webp"
+ },
+ {
+  "id": "ai-paradigm-game",
+  "title": "AI 패러다임: 연구망 전쟁",
+  "line": "카드로 AI 발전사의 사건을 완성하는 게임",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "game",
+  "group": "게임",
+  "url": "https://emelmusekor.github.io/AI-paradigm-game/",
+  "img": "shots/ai-paradigm-game.webp"
+ },
+ {
+  "id": "historyofai",
+  "title": "History of AI",
+  "line": "AI 역사를 기술 단위로 훑는 지도",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "자료 사이트",
+  "url": "https://emelmusekor.github.io/histroyofAI/",
+  "img": "shots/historyofai.webp"
+ },
+ {
+  "id": "cipher-theory",
+  "title": "암호의 역사와 컴퓨터의 탄생",
+  "line": "고전 암호를 직접 풀어 보는 자료",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "자료 사이트",
+  "url": "https://emelmusekor.github.io/Cipher_theory/",
+  "img": "shots/cipher-theory.webp"
+ },
+ {
+  "id": "aied-institute",
+  "title": "AIED 교육연구소",
+  "line": "AI 교육 2.0 모델을 소개하는 사이트",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "자료 사이트",
+  "url": "https://emelmusekor.github.io/260113aied_site/",
+  "img": "shots/aied-institute.webp"
+ },
+ {
+  "id": "economy",
+  "title": "경제의 원리 웹 학습실",
+  "line": "경제 개념을 읽고 실험해 보는 학습실",
+  "grade": "",
+  "subject": "사회",
+  "type": "site",
+  "group": "자료 사이트",
+  "url": "https://emelmusekor.github.io/261031economy/",
+  "img": "shots/economy.webp"
+ },
+ {
+  "id": "gc-ml",
+  "title": "머신러닝 실험 모음",
+  "line": "데이터로 모델을 돌려 보는 실험 모음",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "자료 사이트",
+  "url": "https://emelmusekor.github.io/261103gc/",
+  "img": "shots/gc-ml.webp"
+ },
+ {
+  "id": "interative-challenge",
+  "title": "AI 교육과정 5×5 매트릭스",
+  "line": "AI 교육 요소를 5×5 표로 보는 화면",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "교육용 웹앱",
+  "url": "https://emelmusekor.github.io/Interative_Challenge/",
+  "img": "shots/interative-challenge.webp"
+ },
+ {
+  "id": "bebras-catfight",
+  "title": "서열 고양이 찾기",
+  "line": "비교로 가장 높은 고양이를 찾는 퍼즐",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "교육용 웹앱",
+  "url": "https://emelmusekor.github.io/2026_bebras_catfight/",
+  "img": "shots/bebras-catfight.webp"
+ },
+ {
+  "id": "ai-value",
+  "title": "숙제 자료 검색하기",
+  "line": "AI 검색을 쓰며 출처를 가려내는 평가",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "교육용 웹앱",
+  "url": "https://emelmusekor.github.io/AIValueAssessment_260609/",
+  "img": "shots/ai-value.webp"
+ },
+ {
+  "id": "adversarial-judge",
+  "title": "이야기 속 찾기 놀이",
+  "line": "이야기 속 단서를 찾아 고르는 놀이 모음",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "교육용 웹앱",
+  "url": "https://emelmusekor.github.io/adversarialinteractivejudge_example/",
+  "img": "shots/adversarial-judge.webp"
+ },
+ {
+  "id": "webapp-v2",
+  "title": "우리 반 교류 활동 준비",
+  "line": "AI 도구로 교류 활동을 준비하는 단계 활동",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "교육용 웹앱",
+  "url": "https://emelmusekor.github.io/webapp_v2/",
+  "img": "shots/webapp-v2.webp"
+ },
+ {
+  "id": "webapp26",
+  "title": "디지터시 컴퓨터",
+  "line": "바탕화면 속 미션으로 컴퓨터를 체험",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "실험·옛 작업",
+  "url": "https://emelmusekor.github.io/26webapp/",
+  "img": "shots/webapp26.webp"
+ },
+ {
+  "id": "assembler",
+  "title": "4비트 데이터패스 시뮬레이터",
+  "line": "CPU 안의 값 이동을 단계별로 보는 도구",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "실험·옛 작업",
+  "url": "https://emelmusekor.github.io/260620_assembler/",
+  "img": "shots/assembler.webp"
+ },
+ {
+  "id": "multipleproto",
+  "title": "수학 문제 풀기",
+  "line": "문제를 풀며 진단하는 수학 시제품",
+  "grade": "",
+  "subject": "수학",
+  "type": "site",
+  "group": "실험·옛 작업",
+  "url": "https://emelmusekor.github.io/multipleproto/",
+  "img": "shots/multipleproto.webp"
+ },
+ {
+  "id": "mathquiz",
+  "title": "기분 수학 퀴즈 채팅",
+  "line": "기분을 고르고 수학 퀴즈를 푸는 채팅",
+  "grade": "",
+  "subject": "수학",
+  "type": "site",
+  "group": "실험·옛 작업",
+  "url": "https://emelmusekor.github.io/260101_mathquiz/",
+  "img": "shots/mathquiz.webp"
  }
 ]

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>emelmuse · 수업에서 쓰는 게임과 자료</title>
-<meta name="description" content="수업에서 쓰는 게임과 자료">
+<title>emelmuse · 개발 허브</title>
+<meta name="description" content="수업 게임, 교육용 웹앱, 자료 사이트 모음">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -21,9 +21,14 @@ header .wrap{padding-top:44px;padding-bottom:36px}
 h1{font-size:clamp(26px,4.2vw,38px);line-height:1.25;margin:0;font-weight:700;letter-spacing:-.01em}
 .sub{margin:10px 0 0;color:var(--sub)}
 main{padding:28px 0 56px}
-.filters{display:grid;gap:10px;margin-bottom:26px}
+.filters{display:grid;gap:10px;margin-bottom:20px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:200px;max-width:340px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.count{font-size:14px;color:var(--sub)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row b{font-size:13px;font-weight:500;color:var(--sub);min-width:38px}
+.chip{max-width:100%}
 .chip{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
 .chip:hover{border-color:var(--accent)}
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -54,52 +59,62 @@ footer a{color:var(--sub)}
 <header><div class="wrap">
   <p class="who">emelmuse</p>
   <h1>수업에서 쓰는 게임과 자료</h1>
+  <p class="sub">수업 게임, 교육용 웹앱, 자료 사이트를 한곳에 모았습니다.</p>
 </div></header>
 <main class="wrap">
-  <div class="filters" id="filters"></div>
   <section id="featWrap"><h2>대표</h2><div class="feat" id="feat"></div></section>
-  <section><h2 id="listTitle">전체</h2><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>해당하는 항목이 없습니다.</p></section>
+  <section>
+    <h2 id="listTitle">전체 목록</h2>
+    <div class="filters" id="filters"></div>
+    <div class="bar"><input class="search" id="q" type="search" placeholder="이름 검색" aria-label="이름 검색" autocomplete="off"><span class="count" id="count" aria-live="polite"></span></div>
+    <div class="grid" id="grid" style="margin-top:18px"></div><p class="empty" id="empty" hidden>해당하는 항목이 없습니다.</p>
+  </section>
 </main>
 <footer><div class="wrap"><a href="https://emelmusekor.github.io/play/">학생용 게임 허브</a> · <a href="https://github.com/emelmusekor">github.com/emelmusekor</a></div></footer>
 <script>
 (function(){
   var SUBJ=['영어','국어','수학','과학','사회','안전','코딩/AI','기타'];
+  var GROUPS=['수업 게임','게임','교육용 웹앱','자료 사이트','실험·옛 작업'];
   var TYPES={game:'수업용 게임',site:'자료 사이트'};
-  var data=[],f={subject:'전체',type:'전체'};
+  var data=[],f={subject:'전체',group:'전체',q:''};
   var $=function(i){return document.getElementById(i)};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function gname(d){return d.group||TYPES[d.type]||d.type||''}
   function card(d,lazy){
+    var tags=[d.subject,gname(d),d.grade].filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('');
     return '<a class="card" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+
       '<img src="'+esc(d.img)+'" alt="'+esc(d.title)+' 화면" width="960" height="540"'+(lazy?' loading="lazy"':'')+'>'+
-      '<div class="body"><div class="tags"><span>'+esc(d.subject)+'</span><span>'+esc(TYPES[d.type]||d.type)+'</span><span>'+esc(d.grade)+'</span></div>'+
+      '<div class="body"><div class="tags">'+tags+'</div>'+
       '<h3>'+esc(d.title)+'</h3><p>'+esc(d.line)+'</p><span class="open">열기 &rarr;</span></div></a>';
   }
-  function count(k,v){return data.filter(function(d){return d[k]===v}).length}
-  function chips(){
-    var subs=SUBJ.filter(function(s){return count('subject',s)>0});
-    var h='<div class="row"><b>교과</b>'+['전체'].concat(subs).map(function(s){return btn('subject',s,s==='전체'?data.length:count('subject',s))}).join('')+'</div>';
-    var ts=Object.keys(TYPES).filter(function(t){return count('type',t)>0});
-    h+='<div class="row"><b>종류</b>'+['전체'].concat(ts).map(function(t){return btn('type',t,t==='전체'?data.length:count('type',t))}).join('')+'</div>';
-    $('filters').innerHTML=h;
+  function matches(d,skip){
+    return (skip==='subject'||f.subject==='전체'||d.subject===f.subject)&&(skip==='group'||f.group==='전체'||gname(d)===f.group)&&(f.q===''||(d.title+' '+d.line).toLowerCase().indexOf(f.q)>=0);
   }
-  function btn(k,v,n){var lab=k==='type'&&v!=='전체'?TYPES[v]:v;return '<button class="chip" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+(f[k]===v)+'">'+esc(lab)+'<small>'+n+'</small></button>'}
+  function n(k,v){return data.filter(function(d){return matches(d,k)&&(v==='전체'||(k==='group'?gname(d):d[k])===v)}).length}
+  function btn(k,v){return '<button class="chip" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+(f[k]===v)+'">'+esc(v)+'<small>'+n(k,v)+'</small></button>'}
+  function chips(){
+    var gs=GROUPS.filter(function(g){return data.some(function(d){return gname(d)===g})});
+    var ss=SUBJ.filter(function(s){return data.some(function(d){return d.subject===s})});
+    $('filters').innerHTML='<div class="row"><b>묶음</b>'+['전체'].concat(gs).map(function(v){return btn('group',v)}).join('')+'</div>'+
+      '<div class="row"><b>교과</b>'+['전체'].concat(ss).map(function(v){return btn('subject',v)}).join('')+'</div>';
+  }
   function render(){
-    var all=f.subject==='전체'&&f.type==='전체';
+    var all=f.subject==='전체'&&f.group==='전체'&&f.q==='';
     var feat=data.filter(function(d){return d.featured});
-    var list=data.filter(function(d){return (f.subject==='전체'||d.subject===f.subject)&&(f.type==='전체'||d.type===f.type)});
-    if(all){list=list.filter(function(d){return !d.featured})}
+    var gi=function(d){var i=GROUPS.indexOf(gname(d));return i<0?99:i};
+    var list=data.map(function(d,i){return [d,i]}).filter(function(x){return matches(x[0])}).sort(function(a,b){return gi(a[0])-gi(b[0])||a[1]-b[1]}).map(function(x){return x[0]});
     $('featWrap').hidden=!all||!feat.length;
     $('feat').innerHTML=feat.map(function(d){return card(d,false)}).join('');
     $('grid').innerHTML=list.map(function(d){return card(d,true)}).join('');
-    $('listTitle').textContent=all?'더 보기':'목록';
+    $('count').textContent=list.length+'개';
     $('empty').hidden=list.length>0;
-    $('listTitle').parentNode.hidden=all&&!list.length;
     chips();
   }
   $('filters').addEventListener('click',function(e){
     var b=e.target.closest('.chip');if(!b)return;
     f[b.dataset.k]=b.dataset.v;render();
   });
+  $('q').addEventListener('input',function(){f.q=this.value.trim().toLowerCase();render()});
   fetch('sites.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){data=j;render()})
   .catch(function(){$('empty').hidden=false;$('empty').textContent='목록을 불러오지 못했습니다.'});
 })();

@@ -192,5 +192,15 @@
   "type": "game",
   "url": "https://emelmusekor.github.io/talk-diner/",
   "img": "shots/talk-diner.webp"
+ },
+ {
+  "id": "card-battle",
+  "title": "짝꿍 카드 배틀",
+  "line": "영어 낱말·문장·질문과 대답의 짝을 찾는 기억력 카드 게임. 혼자 하면 별 등급과 함정 카드, 둘이 하면 점수 대결과 소리 내어 읽기.",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "url": "https://emelmusekor.github.io/card-battle/",
+  "img": "shots/card-battle.webp"
  }
 ]

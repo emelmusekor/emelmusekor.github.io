@@ -1,76 +1,112 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI교육 2.0 사고력 체계 · 상호작용 모형</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI교육 2.0 사고력 체계 · 3D 상호작용 공간</title>
 <style>
-:root{--ink:#233940;--muted:#6b7e85;--edge:#dce5e7;--accent:#285f63}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}main{max-width:1480px;height:100svh;min-height:450px;margin:auto;padding:15px 22px 8px;display:flex;flex-direction:column}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(23px,2.8vw,35px);letter-spacing:-.055em;margin:0;font-weight:780}.controls{display:flex;gap:6px;align-items:center}button{font:inherit;color:#435d65;background:#fff;border:1px solid var(--edge);border-radius:7px;padding:7px 11px;font-size:13px;cursor:pointer}button:hover{background:#f0f5f5}button[aria-pressed=true]{background:#e7f1ef;color:#235e5a;border-color:#b7cecb}button:focus-visible,svg:focus-visible{outline:2px solid #4e8f88;outline-offset:2px}.figure{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}#model{width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:grab}#model.drag{cursor:grabbing}svg text{font-family:inherit;letter-spacing:-.035em;pointer-events:none}svg [data-node]{cursor:pointer}footer{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;align-items:center;color:#8c999e;font-size:11px;padding:3px 0}.status{color:#496b6c;font-weight:600}.review{position:absolute;right:6px;top:9px;bottom:4px;width:min(410px,calc(100% - 12px));overflow:auto;background:#fffffff9;border:1px solid #d6e2e5;border-radius:10px;padding:17px 20px;box-shadow:0 4px 22px #233e4b17}.review[hidden]{display:none}.review h2{font-size:18px;margin:0 0 5px}.review .lead,.review .caution{font-size:12px;color:#75858e;margin:0 0 12px}.review article{border-top:1px solid #e4eaed;padding:11px 0}.review h3{font-size:14px;margin:0 0 5px}.review article p{font-size:13px;line-height:1.6;color:#4b616b;margin:0}.review .close{float:right;background:none;border:0;font-size:20px;padding:0 4px}@media(max-width:620px){main{padding:10px 5px 6px}h1{font-size:22px}.controls{gap:4px}button{padding:5px 7px;font-size:12px}footer{font-size:10px;justify-content:center}.figure{overflow:hidden}}@media print{main{height:190mm;padding:0;min-height:0}.controls,.review,footer{display:none!important}@page{size:landscape;margin:7mm}}
-</style></head><body><main><header><h1>AI교육 2.0 사고력 체계</h1><div class="controls"><button id="reviewButton" aria-pressed="false" aria-controls="review">비판점</button><button id="reset">기본 시점</button></div></header>
-<div class="figure"><svg id="model" viewBox="0 0 1120 815" tabindex="0" role="group" aria-label="인간 인지 과정의 순환과 AI 기반 문제 해결의 요소를 공통 상호작용 영역으로 연결한 입체 모형"></svg><aside id="review" class="review" hidden><button class="close" id="closeReview" aria-label="비판적 검토 닫기">×</button><h2>비판적 검토</h2><p class="lead">원안에 대한 검토 쟁점 · 개념을 수정하거나 확정한 내용은 아님</p>
+:root{--ink:#243943;--muted:#70858b;--line:#e0e8e9;--accent:#2b7b72;--blue:#456d92;--core:#647c9c}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}main{max-width:1540px;height:100svh;min-height:480px;margin:auto;padding:20px 30px 12px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{margin:0;letter-spacing:-.055em;font-size:clamp(23px,3.1vw,38px);line-height:1.22;font-weight:780}.goal{margin:5px 0 0;color:#52696d;font-size:14px;letter-spacing:-.03em}.goal b{color:var(--accent);font-weight:700}
+button{font:inherit;font-size:13px;padding:7px 11px;color:#52676f;cursor:pointer;background:#fff;border:1px solid #dce5e7;border-radius:7px;white-space:nowrap}button:hover{background:#f0f6f5}button:focus-visible,svg:focus-visible{outline:2px solid #4c8e86;outline-offset:2px}button[aria-pressed=true]{background:#e7f2ef;color:#226c62;border-color:#b8d5cd;font-weight:650}.controls{display:flex;gap:6px;flex-wrap:wrap}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:17px;align-items:center}.legend span{display:inline-flex;align-items:center;gap:7px;color:#526b73;font-size:13px;white-space:nowrap}.legend i{display:inline-block;width:13px;height:13px;border-radius:3px}.figure{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:2px;overflow:hidden}#model{width:100%;height:100%;max-height:900px;display:block;touch-action:none;user-select:none;cursor:grab}#model.drag{cursor:grabbing}#model text{font-family:inherit;letter-spacing:-.03em;pointer-events:none}#model [data-node]{cursor:pointer}
+footer{border-top:1px solid var(--line);padding-top:10px}.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.modes{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.modes>span{font-size:12px;color:#5c7778;margin-right:4px;font-weight:650}.modes button{font-size:13px;padding:5px 12px}.status{font-size:13px;color:#456f69;flex:1;text-align:right;min-width:180px}.note{margin:7px 0 0;font-size:11px;color:#86969d;line-height:1.4;text-align:right}
+.review{position:absolute;right:5px;top:5px;bottom:4px;width:min(410px,calc(100% - 10px));overflow:auto;background:#fffffff9;border:1px solid #d6e2e5;border-radius:10px;padding:17px 20px;box-shadow:0 5px 24px #233e4b17;z-index:2}.review[hidden]{display:none}.review h2{font-size:18px;margin:0 0 5px}.review .lead,.review .caution{font-size:12px;color:#75858e;margin:0 0 12px}.review article{border-top:1px solid #e4eaed;padding:11px 0}.review h3{font-size:14px;margin:0 0 5px}.review article p{font-size:13px;line-height:1.6;color:#4b616b;margin:0}.review .close{float:right;background:none;border:0;font-size:20px;padding:0 4px}
+@media(max-width:700px){main{padding:12px 8px 8px;min-height:420px}header{gap:8px}h1{font-size:22px}.goal{font-size:12px}.controls{gap:4px}button{font-size:12px;padding:5px 8px}.legend{margin-top:9px;gap:6px 10px}.legend span{font-size:10px}.legend i{width:10px;height:10px}.modes button{padding:4px 8px;font-size:12px}.status{text-align:left;font-size:12px;min-width:100%;line-height:1.4}.note{text-align:left;font-size:10px}.figure{min-height:200px}}@media print{main{height:185mm;padding:0;min-height:0}.controls,.review,.note{display:none!important}footer{padding-top:5px}@page{size:landscape;margin:7mm}}
+</style></head><body><main>
+<header><div><h1>AI교육 2.0 사고력 체계</h1><p class="goal">지향점: <b>인간의 인지적 주도성과 성장</b></p></div><div class="controls"><button id="top">위에서 보기</button><button id="reset">기본 시점</button><button id="reviewButton" aria-pressed="false" aria-controls="review">비판점</button></div></header>
+<div class="legend"><span><i style="background:#477b9d"></i>인간 중심의 인지적 사고 과정</span><span><i style="background:#a9d2c5"></i>인간–AI 인지적 상호작용</span><span><i style="background:#a0afc8"></i>AI 기반 문제 해결의 사고 요소</span></div>
+<div class="figure"><svg id="model" viewBox="0 0 1200 690" role="group" tabindex="0" aria-label="인간의 순환적 사고가 AI 기반 문제 해결 요소를 둘러싸는 회전 가능한 3차원 모형"></svg><aside id="review" class="review" hidden><button class="close" id="closeReview" aria-label="비판적 검토 닫기">×</button><h2>비판적 검토</h2><p class="lead">원안에 대한 검토 쟁점 · 개념을 수정하거나 확정한 내용은 아님</p>
 <article><h3>01. 인지 과정의 순서</h3><p>외연화·조율화·내재화는 반복되거나 함께 일어날 수 있다. 모든 사고가 동일한 순서로 전개된다고 볼 근거는 아직 없다.</p></article>
 <article><h3>02. 상호작용 범주의 중첩</h3><p>위임·활용·분업·협력은 상호 배타적인 유형이 아니다. 활용은 넓은 개념이고, 위임과 분업은 협력 안에서도 일어날 수 있다. 구분 기준이 필요하다.</p></article>
 <article><h3>03. 사고 요소와 AI 기능의 구분</h3><p>추상화는 인간도 수행하는 사고 활동이다. 자동화·지능화·자율화는 AI 시스템의 기능적 특성과도 관련된다. 각각 인간의 사고력으로 관찰할 수 있는 행동을 정의해야 한다.</p></article>
-<article><h3>04. 층위 간 관계</h3><p>세 개념군은 분석 관점이 다르다. 공간상의 높이는 발달 수준을 뜻하지 않는다. 네 요소와 세 인지 과정 사이에 일대일 대응을 가정하지 않는다. 공통 상호작용 영역과 양방향 연결은 이번 시각화에서 제안한 관계이다.</p></article>
+<article><h3>04. 층위 간 관계</h3><p>세 개념군은 분석 관점이 다르다. 공간상의 높이는 발달 수준을 뜻하지 않는다. 네 요소와 세 인지 과정 사이에 일대일 대응을 가정하지 않는다. 바깥 순환, 안쪽 사면체, 사이의 상호작용 공간은 이번 시각화에서 제안한 관계 구조이다. 사면체의 꼭짓점이나 거리에는 측정값이 없으며, 모서리는 기하학적 표현일 뿐이다. 선택한 연결은 가능한 조합을 탐색하는 예시이지 입증된 관계가 아니다.</p></article>
 <article><h3>05. 성장의 검증</h3><p>AI가 과업을 성공적으로 수행했다고 해서 인간의 성장이 입증되지는 않는다. 자기 판단의 근거, 이해의 변화, 새로운 과제에서의 수행을 따로 확인해야 한다.</p></article><p class="caution">모형과 검토 쟁점은 별도로 유지한다. 관계와 구성 개념의 타당도는 후속 연구 과제이다.</p></aside></div>
-<footer><span>드래그로 회전 · 휠로 확대/축소 · 요소 선택</span><span class="status" id="status" aria-live="polite">원안 기반 · 관계 구조 개선 제안</span></footer>
-</main><script>
+<footer><div class="bottom"><div class="modes" aria-label="상호작용 방식"><span>상호작용 방식</span><button data-mode="0" aria-pressed="false">위임</button><button data-mode="1" aria-pressed="false">활용</button><button data-mode="2" aria-pressed="false">분업</button><button data-mode="3" aria-pressed="false">협력</button></div><div id="status" class="status" aria-live="polite">요소를 선택하여 연결 탐색</div></div><p class="note">드래그로 360° 회전 · 휠로 확대/축소 · 연결은 탐색 가능한 조합이며 검증된 인과관계가 아님</p></footer>
+</main>
+<script>
 "use strict";
 const S=document.getElementById("model"),$=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
-const state={yaw:15,pitch:31,zoom:1,selected:null};
-const human=[{id:"h0",name:"외연화",sub:"인식 · 과업 설계",pos:[-4.35,6.45,1.05],color:"#327c78",fill:"#e5f3f0"},{id:"h1",name:"조율화",sub:"검증 · 판단 · 조정",pos:[0,6.45,-2.2],color:"#3f6e9a",fill:"#e7eff8"},{id:"h2",name:"내재화",sub:"성찰 · 재구성",pos:[4.35,6.45,1.05],color:"#79649b",fill:"#f0eaf7"}];
-const ai=[{id:"a0",name:"추상화",pos:[-2.8,0,-1.08]},{id:"a1",name:"자동화",pos:[2.8,0,-1.08]},{id:"a2",name:"지능화",pos:[-2.8,0,1.08]},{id:"a3",name:"자율화",pos:[2.8,0,1.08]}];
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function el(parent,t,a={},txt){let n=document.createElementNS(NS,t);for(const [k,v]of Object.entries(a))n.setAttribute(k,String(v));if(txt!==undefined)n.textContent=txt;parent.appendChild(n);return n}
-function projection(){const a=state.yaw*Math.PI/180,b=state.pitch*Math.PI/180,scale=65*state.zoom;return ([x,y,z])=>[560+(x*Math.cos(a)+z*Math.sin(a))*scale,660+(-y*Math.cos(b)+(-x*Math.sin(a)+z*Math.cos(a))*Math.sin(b))*scale]}
-function render(){S.replaceChildren();const p=projection(),add=(t,a,txt)=>el(S,t,a,txt),center=p([0,6.45,0]),hub=p([0,3.10,0]),base=p([0,0,0]);const defs=add("defs");
- for(const [id,color] of [["cycle","#506d83"],["link","#6f9691"],["focus","#2c7a70"]]){let m=el(defs,"marker",{id,viewBox:"0 0 10 10",refX:8.5,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"});el(m,"path",{d:"M0 0L10 5L0 10Z",fill:color})}
- function text(x,y,t,o={}){return add("text",{x,y,"text-anchor":"middle","font-size":23,"font-weight":650,fill:"#29414a",...o},t)}
- function poly(ps,o={}){return add("polygon",{points:ps.map(q=>p(q).join(",")).join(" "),...o})}
- function line(a,b,o={}){return add("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#6f9691","stroke-width":2.3,"stroke-linecap":"round",...o})}
- function rect(x,y,w,h,fill,stroke="none",radius=10,o={}){return add("rect",{x,y,width:w,height:h,rx:radius,fill,stroke,"stroke-width":1.35,...o})}
- function ring(y,rx,rz,n=80){return Array.from({length:n},(_,i)=>{const t=i/n*Math.PI*2;return[rx*Math.cos(t),y,rz*Math.sin(t)]})}
- function box(q,o){const active=state.selected===o.id,w=o.sub?174:160,h=o.sub?60:42;rect(q[0]-w/2,q[1]-h/2,w,h,o.fill||"#f8fbfd",active?"#24756b":o.color||"#9fb3bf",9,{"stroke-width":active?3:1.4,"data-node":o.id});text(q[0],q[1]+(o.sub?-3:7),o.name,{"font-size":o.sub?27:24,"font-weight":750,fill:o.color||"#425f70"});if(o.sub)text(q[0],q[1]+18,o.sub,{"font-size":16,"font-weight":500,fill:"#607680"});return {x:q[0],y:q[1],w,h}}
- function clipped(a,b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;const ra=Math.min((a.w/2+8)/Math.max(Math.abs(ux),.0001),(a.h/2+7)/Math.max(Math.abs(uy),.0001)),rb=Math.min((b.w/2+13)/Math.max(Math.abs(ux),.0001),(b.h/2+12)/Math.max(Math.abs(uy),.0001));return [[a.x+ux*ra,a.y+uy*ra],[b.x-ux*rb,b.y-uy*rb]]}
- // Goal is an overarching educational aim, not another level.
- rect(287,15,546,52,"#204e59","none",8);text(560,48,"인간의 인지적 주도성과 성장",{"font-size":28,"font-weight":770,fill:"#fff"});
- text(560,91,"지향점",{"font-size":14,"font-weight":550,fill:"#83969c"});
- // Shared interaction is an interface between two different structures, not a fourth cognitive phase.
- const humanPlane=ring(6.45,5.15,2.83),hubPlane=ring(3.10,3.7,1.03),aiPlane=[[-5.1,0,-2], [5.1,0,-2],[5.1,0,2],[-5.1,0,2]];
- const topBottom=Math.max(...humanPlane.map(q=>p(q)[1]));
- const aiTop=Math.min(...aiPlane.map(q=>p(q)[1]));
- const focused=state.selected!==null,linkColor=focused?"#2c7a70":"#769590",linkMarker=focused?"focus":"link";
- const gap1=hub[1]-53-(topBottom+3),gap2=aiTop-3-(hub[1]+53);
- if(gap1>13)line([560,topBottom+4],[560,hub[1]-53],{stroke:linkColor,"stroke-width":focused?3:2.4,"marker-start":"url(#"+linkMarker+")","marker-end":"url(#"+linkMarker+")"});
- if(gap2>13)line([560,hub[1]+53],[560,aiTop-4],{stroke:linkColor,"stroke-width":focused?3:2.4,"marker-start":"url(#"+linkMarker+")","marker-end":"url(#"+linkMarker+")"});
- // Lower, unordered functional foundation: square rather than a sequence.
- poly(aiPlane.map(q=>[q[0],q[1]-.15,q[2]]),{fill:"#dce8ef",stroke:"#c0d0d9","stroke-width":1});
- poly(aiPlane,{fill:"#eff5f8",stroke:"#a9bdc7","stroke-width":1.5,"stroke-linejoin":"round"});
- ai.forEach(o=>box(p(o.pos),o));
- const baseBottom=Math.max(...aiPlane.map(q=>p(q)[1]));
- text(560,Math.min(797,baseBottom+35),"AI 기반 문제 해결의 사고 요소",{"font-size":26,"font-weight":750});
- // Upper triangular cognitive loop: no arrow between AI elements and individual cognitive stages.
- poly(humanPlane.map(q=>[q[0],q[1]-.12,q[2]]),{fill:"#dce7e7",stroke:"#d1dfe0","stroke-width":1});
- poly(humanPlane,{fill:"#f1f6f5",stroke:"#9eb8b7","stroke-width":1.5});
- const hpoints=human.map(o=>p(o.pos)),bounds=hpoints.map(q=>({x:q[0],y:q[1],w:174,h:60}));
- for(let i=0;i<3;i++){const j=(i+1)%3,[a,b]=clipped(bounds[i],bounds[j]),active=state.selected===human[i].id||state.selected===human[j].id;line(a,b,{stroke:active?"#2c7a70":"#506d83","stroke-width":active?3.3:2.7,"marker-end":"url(#"+(active?"focus":"cycle")+")"})}
- text(center[0],center[1]-2,"순환적·메타인지적 사고",{"font-size":19,"font-weight":650,fill:"#647b80","paint-order":"stroke",stroke:"#f1f6f5","stroke-width":5});
- human.forEach((o,i)=>box(hpoints[i],o));
- const humanTop=Math.min(...humanPlane.map(q=>p(q)[1]),...hpoints.map(q=>q[1]-30));
- text(560,Math.max(120,humanTop-21),"인간 중심의 인지적 사고 과정",{"font-size":26,"font-weight":750});
- // Central mediating area. All four interaction modes remain in one group.
- poly(hubPlane.map(q=>[q[0],q[1]-.17,q[2]]),{fill:"#d5e5e1",stroke:"#b7cfcb","stroke-width":1});
- poly(hubPlane,{fill:"#e5f0ec",stroke:"#94b6ad","stroke-width":1.6});
- rect(hub[0]-240,hub[1]-43,480,86,"#f8fcfa",focused?"#4b8c80":"#9cbab1",11,{"stroke-width":focused?2.5:1.5,"data-node":"hub"});
- text(hub[0],hub[1]-7,"인간–AI 인지적 상호작용",{"font-size":27,"font-weight":750,fill:"#315e59"});
- text(hub[0],hub[1]+23,"위임 · 활용 · 분업 · 협력",{"font-size":21,"font-weight":550,fill:"#64827b"});
- const chosen=[...human,...ai].find(o=>o.id===state.selected);
- $("status").textContent=chosen?(chosen.name+(chosen.sub?" · "+chosen.sub:" · 공통 상호작용 영역과 연결")):state.selected==="hub"?"상호작용 영역 · 위임 · 활용 · 분업 · 협력":"원안 기반 · 관계 구조 개선 제안";
+const W=1200,H=690,R=5.35,PI=Math.PI;
+const state={yaw:12,pitch:32,zoom:1,h:null,a:null,mode:null};
+const human=[
+{id:"h0",name:"외연화",sub:"인식·과업 설계",angle:150,color:"#287b77",fill:"#e9f5f1"},
+{id:"h1",name:"조율화",sub:"검증·판단·조정",angle:270,color:"#416e9c",fill:"#edf3fa"},
+{id:"h2",name:"내재화",sub:"성찰·재구성",angle:390,color:"#79699c",fill:"#f2edf7"}
+].map(o=>({...o,p:[R*Math.cos(o.angle*PI/180),0,R*Math.sin(o.angle*PI/180)],w:166,h:57}));
+const rt=Math.sqrt(2),rr=2.9,baseR=rr*2*rt/3;
+const ai=[
+{id:"a0",name:"추상화",p:[0,rr,0]},
+{id:"a1",name:"자동화",p:[-baseR*.866,-rr/3,baseR*.5]},
+{id:"a2",name:"지능화",p:[baseR*.866,-rr/3,baseR*.5]},
+{id:"a3",name:"자율화",p:[0,-rr/3,-baseR]}
+].map(o=>({...o,w:108,h:40,color:"#4e6686",fill:"#f4f7fb"}));
+const modes=["위임","활용","분업","협력"],allNodes=[...human,...ai],clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+function e(parent,tag,attrs={},txt){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(txt!==undefined)n.textContent=txt;parent.appendChild(n);return n}
+function projFactory(){
+ const a=state.yaw*PI/180,b=state.pitch*PI/180;
+ function raw([x,y,z]){const u=x*Math.cos(a)+z*Math.sin(a),d=-x*Math.sin(a)+z*Math.cos(a);return[u,-y*Math.cos(b)+d*Math.sin(b),y*Math.sin(b)+d*Math.cos(b)]}
+ const pts=Array.from({length:96},(_,i)=>raw([R*Math.cos(i*2*PI/96),0,R*Math.sin(i*2*PI/96)]));pts.push(...allNodes.map(o=>raw(o.p)));
+ const xx=pts.map(p=>p[0]),yy=pts.map(p=>p[1]);
+ const minx=Math.min(...xx),maxx=Math.max(...xx),miny=Math.min(...yy),maxy=Math.max(...yy);
+ const scale=Math.min(975/(maxx-minx),515/(maxy-miny))*state.zoom;
+ return {scale,p:pos=>{const q=raw(pos);return[W/2+(q[0]-(minx+maxx)/2)*scale,H/2+(q[1]-(miny+maxy)/2)*scale,q[2]]}}
 }
-function showReview(on){$("review").hidden=!on;$("reviewButton").setAttribute("aria-pressed",String(on))}
-$("reviewButton").onclick=()=>showReview($("review").hidden);$("closeReview").onclick=()=>showReview(false);
-$("reset").onclick=()=>{Object.assign(state,{yaw:15,pitch:31,zoom:1,selected:null});showReview(false);render()};
-let drag=null;S.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;drag={x:e.clientX,y:e.clientY,a:state.yaw,b:state.pitch,m:false,node:e.target.getAttribute("data-node")};S.setPointerCapture(e.pointerId);S.classList.add("drag")});
-S.addEventListener("pointermove",e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.m=true;if(drag.m){state.yaw=clamp(drag.a+dx*.15,6,27);state.pitch=clamp(drag.b-dy*.12,26,36);render()}});
-S.addEventListener("pointerup",()=>{if(drag&&!drag.m){state.selected=drag.node===state.selected?null:drag.node;render()}drag=null;S.classList.remove("drag")});
+function render(){
+ const {p,scale}=projFactory(),add=(tag,attrs,txt)=>e(S,tag,attrs,txt);
+ S.replaceChildren();
+ const defs=add("defs",{});let m=e(defs,"marker",{id:"cycle",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:6.8,markerHeight:6.8,orient:"auto"});e(m,"path",{d:"M0 0L10 5L0 10Z",fill:"#477b9d"});
+ const rg=e(defs,"radialGradient",{id:"space",cx:"50%",cy:"45%",r:"55%"});e(rg,"stop",{offset:"0%","stop-color":"#e8f5ee","stop-opacity":.8});e(rg,"stop",{offset:"100%","stop-color":"#d3ede1","stop-opacity":.42});
+ function ln(a,b,attrs={}){return add("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#90a5aa","stroke-width":1.4,"stroke-linecap":"round",...attrs})}
+ function poly(pts,attrs){return add("polygon",{points:pts.map(q=>q.slice(0,2).join(",")).join(" "),...attrs})}
+ function text(x,y,t,attrs={}){return add("text",{x,y,"text-anchor":"middle","font-size":20,"font-weight":650,fill:"#3e5861",...attrs},t)}
+ const O=p([0,0,0]);
+ // The interaction space is a neutral translucent volume; the AI elements occupy a tetrahedron inside it.
+ const radius=3.28*scale;
+ add("circle",{cx:O[0],cy:O[1],r:radius,fill:"url(#space)",stroke:"#c2dfd3","stroke-width":1.3});
+ // Only the human cycle carries arrows. The four AI elements have no imposed direction or order.
+ const arcPoints=(start,end,n=42)=>Array.from({length:n+1},(_,i)=>{const t=(start+(end-start)*i/n)*PI/180;return p([R*Math.cos(t),0,R*Math.sin(t)])});
+ const full=arcPoints(0,360,120);
+ add("path",{d:"M"+full.map(q=>q.slice(0,2).join(",")).join(" L")+" Z",fill:"none",stroke:"#b5cbd4","stroke-width":1.25,"stroke-dasharray":"4 5"});
+ for(let i=0;i<3;i++){const start=human[i].angle+11,end=human[i].angle+109,pts=arcPoints(start,end);add("path",{d:"M"+pts.map(q=>q.slice(0,2).join(",")).join(" L"),stroke:"#477b9d","stroke-width":3.1,fill:"none","stroke-linecap":"round","marker-end":"url(#cycle)"})}
+ // Tetrahedron faces are geometric reference surfaces, not claimed relationships.
+ const q=ai.map(o=>p(o.p)),faces=[[0,1,2],[0,2,3],[0,3,1],[1,3,2]];
+ faces.sort((a,b)=>a.reduce((s,i)=>s+q[i][2],0)-b.reduce((s,i)=>s+q[i][2],0));
+ for(const f of faces)poly(f.map(i=>q[i]),{fill:"#97aec9","fill-opacity":.13,stroke:"#8fa5bd","stroke-width":1.5,"stroke-opacity":.58,"stroke-linejoin":"round"});
+ // Selection reveals only the chosen family of connections. No all-to-all network at rest.
+ const selectedH=human.find(n=>n.id===state.h),selectedA=ai.find(n=>n.id===state.a);
+ const links=selectedH&&selectedA?[[selectedH,selectedA]]:selectedH?ai.map(n=>[selectedH,n]):selectedA?human.map(n=>[n,selectedA]):[];
+ for(const [h,a] of links){const u=p(h.p),v=p(a.p),specific=!!(selectedH&&selectedA);ln(u,v,{stroke:specific?"#238778":"#80b5a6","stroke-width":specific?3.5:2,"stroke-dasharray":specific?"none":"5 6","stroke-opacity":specific?1:.82});}
+ // Use screen-facing labels with collision avoidance at every camera angle.
+ const placed=[];
+ const nodes=allNodes.map(n=>({...n,q:p(n.p)})).sort((a,b)=>a.id[0]===b.id[0]?a.q[2]-b.q[2]:a.id[0]==="h"?-1:1);
+ function intersects(a,b){return Math.abs(a.x-b.x)<(a.w+b.w)/2+7&&Math.abs(a.y-b.y)<(a.h+b.h)/2+7}
+ for(const n of nodes){
+ const {q,w,h}=n,base={x:clamp(q[0],w/2+8,W-w/2-8),y:clamp(q[1],h/2+8,H-h/2-8),w,h};
+ let candidates=[base];
+ for(const d of [36,64,94,126,156])for(const angle of [0,90,180,270,45,135,225,315])candidates.push({x:clamp(q[0]+d*Math.cos(angle*PI/180),w/2+8,W-w/2-8),y:clamp(q[1]+d*Math.sin(angle*PI/180),h/2+8,H-h/2-8),w,h});
+ let b=candidates.find(b=>placed.every(r=>!intersects(b,r)))||base;placed.push(b);
+ const active=n.id===state.h||n.id===state.a,isHuman=n.id[0]==="h";
+ const shifted=Math.hypot(b.x-q[0],b.y-q[1])>5;
+ if(shifted){ln(q,[b.x,b.y],{stroke:n.color,"stroke-opacity":.65,"stroke-width":1.15});add("circle",{cx:q[0],cy:q[1],r:4,fill:n.color,stroke:"#fff","stroke-width":1.2})}
+ add("rect",{x:b.x-w/2,y:b.y-h/2,width:w,height:h,rx:9,fill:n.fill,stroke:active?"#267e72":n.color,"stroke-width":active?2.8:isHuman?1.5:1.15,"data-node":n.id});
+ text(b.x,b.y+(isHuman?-3:7),n.name,{"font-size":isHuman?25:22,"font-weight":750,fill:n.color});
+ if(isHuman)text(b.x,b.y+18,n.sub,{"font-size":14.5,"font-weight":500,fill:"#5e727d"});
+ }
+ // The status line clarifies the relationship being explored, without making a taxonomy into a hierarchy.
+ let message=selectedH&&selectedA?selectedH.name+" × "+selectedA.name:selectedH?selectedH.name+"에서 활용할 사고 요소 선택":selectedA?selectedA.name+"과 연결할 인지 과정 선택":"요소를 선택하여 연결 탐색";
+ if(state.mode!==null)message+=" · "+modes[state.mode];
+ $("status").textContent=message;
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.mode===state.mode)));
+ $("top").setAttribute("aria-pressed",String(state.pitch>=84));
+}
+function toggle(id){if(!id){state.h=state.a=null;return}const key=id[0]==="h"?"h":"a";state[key]=state[key]===id?null:id}
+function review(on){$("review").hidden=!on;$("reviewButton").setAttribute("aria-pressed",String(on))}
+$("reviewButton").onclick=()=>review($("review").hidden);$("closeReview").onclick=()=>review(false);
+$("reset").onclick=()=>{Object.assign(state,{yaw:12,pitch:32,zoom:1,h:null,a:null,mode:null});review(false);render()};
+$("top").onclick=()=>{state.pitch=state.pitch>=84?32:85;state.zoom=1;render()};
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{const m=+b.dataset.mode;state.mode=state.mode===m?null:m;render()});
+let drag=null;
+S.addEventListener("pointerdown",ev=>{if(ev.button!==undefined&&ev.button!==0)return;drag={x:ev.clientX,y:ev.clientY,yaw:state.yaw,pitch:state.pitch,m:false,id:ev.target.getAttribute("data-node")};S.setPointerCapture(ev.pointerId);S.classList.add("drag")});
+S.addEventListener("pointermove",ev=>{if(!drag)return;const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.m=true;if(drag.m){state.yaw=(drag.yaw+dx*.30)%360;state.pitch=clamp(drag.pitch-dy*.25,-85,85);render()}});
+S.addEventListener("pointerup",()=>{if(drag&&!drag.m){toggle(drag.id);render()}drag=null;S.classList.remove("drag")});
 S.addEventListener("pointercancel",()=>{drag=null;S.classList.remove("drag")});
-S.addEventListener("wheel",e=>{e.preventDefault();state.zoom=clamp(state.zoom*Math.exp(-e.deltaY*.0007),.88,1.03);render()},{passive:false});
-S.addEventListener("keydown",e=>{switch(e.key){case"ArrowLeft":state.yaw=clamp(state.yaw-2,6,27);break;case"ArrowRight":state.yaw=clamp(state.yaw+2,6,27);break;case"ArrowUp":state.pitch=clamp(state.pitch+2,26,36);break;case"ArrowDown":state.pitch=clamp(state.pitch-2,26,36);break;case"Escape":state.selected=null;showReview(false);break;default:return}e.preventDefault();render()});
+S.addEventListener("wheel",ev=>{ev.preventDefault();state.zoom=clamp(state.zoom*Math.exp(-ev.deltaY*.001),.65,1.12);render()},{passive:false});
+S.addEventListener("keydown",ev=>{switch(ev.key){case"ArrowLeft":state.yaw=(state.yaw-5)%360;break;case"ArrowRight":state.yaw=(state.yaw+5)%360;break;case"ArrowUp":state.pitch=clamp(state.pitch+5,-85,85);break;case"ArrowDown":state.pitch=clamp(state.pitch-5,-85,85);break;case"+":case"=":state.zoom=clamp(state.zoom*1.08,.65,1.12);break;case"-":state.zoom=clamp(state.zoom/1.08,.65,1.12);break;case"Escape":state.h=state.a=state.mode=null;review(false);break;default:return}ev.preventDefault();render()});
 render();
 </script></body></html>

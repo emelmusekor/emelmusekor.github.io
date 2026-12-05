@@ -1,117 +1,66 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="인지 활동, 인간 성장 영역, 인간-AI 상호작용을 연결하는 인터랙티브 3차원 연구 모형">
-<title>AI 시대의 인간 사고력 · 3D 공간 모형</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 사고력 · 3차원 모형</title>
 <style>
-:root{--ink:#172b3b;--muted:#71818e;--border:#e4e9ec;--paper:#fff;--blue:#407db3;--green:#599c76;--gold:#bd8e46}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#fff;color:var(--ink)}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
-main{max-width:1600px;margin:auto;min-height:100svh;display:flex;flex-direction:column;padding:22px 34px 14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:clamp(25px,3.5vw,42px);letter-spacing:-.055em;line-height:1.16;margin:0 0 7px;font-weight:800}
-.subtitle{margin:0;color:#617384;font-size:clamp(12px,1.4vw,16px);letter-spacing:-.02em}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-button{font:inherit;color:#435466;cursor:pointer;border:1px solid var(--border);border-radius:7px;background:#fff;min-height:35px;padding:7px 12px;font-size:13px;font-weight:600;transition:background .15s,border-color .15s}button:hover{background:#f3f6f8}button:focus-visible{outline:3px solid #9bbdd5;outline-offset:2px}button[aria-pressed=true]{background:#eaf0f4;border-color:#a9becd;color:#213b50}.group{display:flex;gap:3px;padding:3px;border:1px solid var(--border);border-radius:9px}.group button{border:0;min-height:31px;padding:5px 10px}button.icon{min-width:35px;font-size:18px;padding:4px 8px}
-.figure{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:360px;overflow:hidden;margin:8px 0 0}
-#model{width:100%;height:auto;max-height:calc(100svh - 174px);min-height:350px;display:block;touch-action:none;user-select:none;cursor:grab;outline:none}#model.dragging{cursor:grabbing}#model:focus-visible{outline:2px solid #a1bbce;outline-offset:-2px;border-radius:9px}svg text{font-family:inherit;pointer-events:none;letter-spacing:-.03em}
-.tip{position:absolute;top:10px;left:3px;font-size:12px;color:#8b9aa3;pointer-events:none}.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 0 3px;border-top:1px solid var(--border)}.legend{display:flex;gap:7px 15px;align-items:center;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:7px;color:#5c6b76;font-size:12px;white-space:nowrap}.swatch{display:inline-block;width:20px;height:3px;border-radius:2px}.dot{display:inline-block;width:9px;height:9px;border-radius:2px}.note{color:#84919a;font-size:11px;margin:0}.status{font-size:12px;color:#526473;font-weight:600;min-width:140px;text-align:right}.floating{position:absolute;left:10px;bottom:10px;padding:8px 11px;border-radius:7px;border:1px solid #dce5e9;background:#fffffff2;font-size:12px;pointer-events:none;max-width:90%;box-shadow:0 2px 12px #20374e0a}.floating[hidden]{display:none}
-@media(max-width:850px){main{padding:15px 12px 8px}header{gap:10px}h1{font-size:25px}.controls{gap:5px}button{font-size:12px;padding:5px 8px}.group button{padding:4px 7px}.figure{min-height:300px}#model{min-height:300px;max-height:70svh}.tip{display:none}.status{text-align:left}.bottom{gap:5px}.legend span{font-size:11px}}
-@media print{main{padding:0;min-height:0}.controls,.tip,.floating,.status{display:none!important}#model{max-height:none}.figure{min-height:0}.bottom{margin-top:5px}@page{size:landscape;margin:8mm}}
-</style>
-</head>
-<body><main>
-<header><div><h1>AI 시대의 인간 사고력</h1><p class="subtitle">사고 활동 × 성장 영역 × 인간–AI 상호작용</p></div>
-<div class="controls" aria-label="모형 조작">
-<div class="group" aria-label="성장 영역"><button data-layer="-1" aria-pressed="true">전체</button><button data-layer="0" aria-pressed="false">지식</button><button data-layer="1" aria-pressed="false">기능</button><button data-layer="2" aria-pressed="false">태도</button></div>
-<button id="paths" aria-pressed="true">경로</button><button id="zoomOut" class="icon" aria-label="축소">−</button><button id="zoomIn" class="icon" aria-label="확대">+</button><button id="reset">초기화</button>
-</div></header>
-<div class="figure"><span class="tip">드래그하여 회전 · 휠로 확대/축소 · 점을 눌러 위치 확인</span>
-<svg id="model" viewBox="0 0 1200 680" tabindex="0" role="group" aria-label="회전 가능한 사고력 3차원 모형. 방향키로 회전, 더하기와 빼기로 확대 및 축소"></svg>
-<div id="selection" class="floating" hidden></div></div>
-<footer class="bottom"><div class="legend"><span><i class="swatch" style="background:#d49828"></i>사고의 전환</span><span><i class="swatch" style="background:#367eb4"></i>협력의 반복</span><span><i class="swatch" style="background:#8a6aa8"></i>영역 간 연결</span></div><p class="note">지식·기능·태도는 위계가 아닌 성장 영역 · 경로는 가능한 사례</p><span id="status" class="status">전체 영역</span></footer>
-</main>
-<script>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#fff;color:#24323a;font:15px/1.45 system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}main{min-height:100svh;max-width:1500px;margin:0 auto;padding:20px 32px 12px;display:flex;flex-direction:column}header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:clamp(24px,3.3vw,38px);font-weight:750;letter-spacing:-.055em;margin:0}p{margin:0}header p{color:#657580;font-size:14px;margin-top:4px}.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.group{display:flex;gap:3px;border:1px solid #d9e0e4;border-radius:7px;padding:3px}button,select{font:inherit;color:#35464f;background:#fff;border:1px solid #d9e0e4;border-radius:5px;padding:6px 11px;cursor:pointer;font-size:13px}button:hover{background:#f1f5f5}button:focus-visible,select:focus-visible,#diagram:focus-visible{outline:2px solid #357e7b;outline-offset:2px}.group button{border:0}.group button[aria-pressed=true]{background:#e7f1ef;color:#165e57;font-weight:700}.figure{flex:1;display:flex;justify-content:center;align-items:center;min-height:330px;position:relative;overflow:hidden}#diagram{width:100%;height:auto;max-height:calc(100svh - 166px);min-height:330px;display:block;cursor:grab;touch-action:none;user-select:none}#diagram.drag{cursor:grabbing}svg text{font-family:inherit;pointer-events:none;letter-spacing:-.03em}.hint{position:absolute;top:14px;left:0;font-size:12px;color:#819096;pointer-events:none}.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid #dce5e8;padding-top:10px}.point{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.point select{border:0;border-radius:3px;background:#edf4f2;color:#245e58;font-weight:700;max-width:150px;padding:5px 8px}.point span{color:#9aa7ac;font-size:13px}.desc{font-size:13px;color:#50636c;flex:1;text-align:right;min-width:250px}.note{font-size:11px;color:#859096;margin-top:7px;text-align:right}@media(max-width:800px){main{padding:14px 12px 9px}.hint{display:none}.figure{min-height:300px}#diagram{min-height:280px;max-height:65svh}.desc,.note{text-align:left}header p{font-size:12px}.group button{padding:5px 8px}}@media print{main{padding:0;min-height:0}.controls,.hint{display:none}#diagram{max-height:none}.figure{min-height:0}@page{size:landscape;margin:9mm}}
+</style></head>
+<body><main><header><div><h1>AI 사고력의 3차원 구조</h1><p>인지 활동 × 협력 과정 × 학습 성과 영역</p></div><div class="controls"><div class="group" aria-label="학습 성과 영역"><button data-layer="-1" aria-pressed="true">전체</button><button data-layer="0" aria-pressed="false">지식</button><button data-layer="1" aria-pressed="false">기능</button><button data-layer="2" aria-pressed="false">태도</button></div><button id="reset">초기화</button></div></header>
+<section class="figure"><span class="hint">드래그: 회전 · 휠: 확대/축소 · 점: 좌표 선택</span><svg id="diagram" viewBox="0 0 1200 650" tabindex="0" role="group" aria-label="인지 활동, 협력 과정, 학습 성과 영역의 3차원 관계"></svg></section>
+<footer><div class="foot"><div class="point"><select id="cognition" aria-label="인지 활동"></select><span>×</span><select id="interaction" aria-label="협력 과정"></select><span>×</span><select id="domain" aria-label="학습 성과 영역"></select></div><p class="desc" id="desc" aria-live="polite"></p></div><p class="note">세 축은 범주형이다. 좌표 간 거리와 영역의 높이는 역량의 크기를 뜻하지 않는다.</p></footer>
+</main><script>
 "use strict";
-const svg=document.getElementById("model"), NS="http://www.w3.org/2000/svg";
-const W=1200,H=680,X=8.4,Y=3.6,Z=4.8;
-const cognition=["인지","탐색","이해","추론","적용","예측","성찰"],domain=["지식","기능","태도"],collab=["외연화","위임","조율화","내면화"];
-const palette=[{rgb:"66,129,188",edge:"#4581b2",label:"#316591"},{rgb:"87,163,115",edge:"#55976f",label:"#3b7b57"},{rgb:"213,162,76",edge:"#bd934e",label:"#a47630"}];
-const state={yaw:24,elev:23,zoom:1,layer:-1,paths:true,selected:null};
-const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const C=(i,j,k)=>[(i+.5)*X/7,(j+.5)*Y/3,(k+.5)*Z/4];
-const pathA=[C(0,0,0),C(2,0,1),C(3,1,2),C(1,1,1),C(5,1,2),C(3,2,2),C(6,2,3),C(4,0,3)];
-const pathB=[C(1,0,0),C(2,0,2),C(4,0,2),C(3,0,1),C(1,0,0)];
-const pathC=[C(4,0,1),C(4,1,1),C(4,2,1)];
-function el(tag,attr={},text){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attr))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n}
-function append(p,tag,a,t){const n=el(tag,a,t);p.appendChild(n);return n}
-function projectFactory(){
- const a=state.yaw*Math.PI/180,b=state.elev*Math.PI/180;
- function raw(p){const x=p[0]-X/2,y=p[1]-Y/2,z=p[2]-Z/2;const u=x*Math.cos(a)+z*Math.sin(a),d=-x*Math.sin(a)+z*Math.cos(a);return [u,-y*Math.cos(b)-d*Math.sin(b),y*Math.sin(b)-d*Math.cos(b)]}
- const corners=[];for(const x of [0,X])for(const y of [0,Y])for(const z of [0,Z])corners.push(raw([x,y,z]));
- const xx=corners.map(p=>p[0]),yy=corners.map(p=>p[1]);const scale=Math.min(875/(Math.max(...xx)-Math.min(...xx)),440/(Math.max(...yy)-Math.min(...yy)))*state.zoom;
- const cx=(Math.max(...xx)+Math.min(...xx))/2,cy=(Math.max(...yy)+Math.min(...yy))/2;
- return p=>{const q=raw(p);return [600+(q[0]-cx)*scale,328+(q[1]-cy)*scale,q[2]]};
+const S=document.getElementById("diagram"),N="http://www.w3.org/2000/svg";
+const X=8.4,Z=4.8,Y=3.6, names=["인지","탐색","이해","추론","적용","예측","성찰"], phases=["외연화","위임","조율화","내면화"], domains=["지식","기능","태도"];
+const accent="#24756b",dark="#334b56",colors=["#769ab4","#669e8d","#b6a077"],state={yaw:26,pitch:24,zoom:1,layer:-1,i:3,j:1,k:2};
+const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),y=j=>(j+.5)*Y/3,cell=(i,j,k)=>[(i+.5)*X/7,y(j),(k+.5)*Z/4];
+const examples={"0,0,0":"이미 아는 사실을 자신의 말로 설명한다.","1,1,1":"필요한 자료를 정하고 AI에 검색을 맡긴다.","2,0,2":"AI의 설명과 기존 개념을 비교하여 관계를 설명한다.","3,1,2":"AI의 설명을 자료와 대조해 오류를 찾아 수정한다.","4,1,3":"학습한 원리를 다른 문제에 스스로 적용한다.","5,1,1":"AI에 조건별 예측을 요청하고 검증할 조건을 정한다.","6,2,3":"판단의 오류를 인정하고 다음 활동의 기준을 수정한다."};
+function add(tag,attrs={},text){const e=document.createElementNS(N,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;S.appendChild(e);return e}
+function projection(){let a=state.yaw*Math.PI/180,b=state.pitch*Math.PI/180;
+ function raw(p){let x=p[0]-X/2,v=p[1]-Y/2,z=p[2]-Z/2,d=-x*Math.sin(a)+z*Math.cos(a);return [x*Math.cos(a)+z*Math.sin(a),-v*Math.cos(b)-d*Math.sin(b),v*Math.sin(b)-d*Math.cos(b)]}
+ let corners=[];for(let x of [0,X])for(let v of [y(0),y(2)])for(let z of [0,Z])corners.push(raw([x,v,z]));
+ let xx=corners.map(p=>p[0]),yy=corners.map(p=>p[1]),minx=Math.min(...xx),maxx=Math.max(...xx),miny=Math.min(...yy),maxy=Math.max(...yy),scale=Math.min(790/(maxx-minx),390/(maxy-miny))*state.zoom;
+ return p=>{let q=raw(p);return [575+(q[0]-(minx+maxx)/2)*scale,315+(q[1]-(miny+maxy)/2)*scale,q[2]]}
 }
-function render(){
- const pr=projectFactory();svg.replaceChildren();
- const defs=append(svg,"defs");
- for(const [id,c] of [["axis","#344e62"],["orange","#d49828"],["blue","#367eb4"],["purple","#8a6aa8"]]){
- const m=append(defs,"marker",{id,viewBox:"0 0 10 10",refX:8.5,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"});append(m,"path",{d:"M0 0 L10 5 L0 10 Z",fill:c})}
- function line(a,b,attr={}){const p=pr(a),q=pr(b);return append(svg,"line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"#8395a1","stroke-width":1,"stroke-linecap":"round",...attr})}
- function poly(points,attr={}){return append(svg,"polygon",{points:points.map(p=>pr(p).slice(0,2).join(",")).join(" "),...attr})}
- function label(p,t,dx=0,dy=0,attr={}){const q=pr(p);return append(svg,"text",{x:q[0]+dx,y:q[1]+dy,"font-size":17,"font-weight":650,"text-anchor":"middle",fill:"#263d50","paint-order":"stroke",stroke:"#fff","stroke-opacity":.95,"stroke-width":4,"stroke-linejoin":"round",...attr},t)}
- // Volumetric bands, with projected faces depth sorted.
- const faces=[];for(let j=0;j<3;j++){
- const y0=j*Y/3,y1=(j+1)*Y/3;const a=[0,y0,0],b=[X,y0,0],c=[X,y0,Z],d=[0,y0,Z],e=[0,y1,0],f=[X,y1,0],g=[X,y1,Z],h=[0,y1,Z];
- const focus=state.layer===-1||state.layer===j;
- for(const [q,alpha] of [[[a,b,f,e],.15],[[b,c,g,f],.14],[[c,d,h,g],.10],[[d,a,e,h],.09],[[e,f,g,h],.18],[[a,b,c,d],.08]]){
- faces.push({q,j,alpha:focus?alpha:.022,depth:q.reduce((s,p)=>s+pr(p)[2],0)/4,focus});
- }}
- faces.sort((a,b)=>a.depth-b.depth).forEach(f=>poly(f.q,{fill:"rgba("+palette[f.j].rgb+","+f.alpha+")",stroke:palette[f.j].edge,"stroke-opacity":f.focus?.35:.13,"stroke-width":1}));
- // Fine spatial lattice: the cube is a coordinate system, not a compulsory route.
- const grid={stroke:"#8ba0ac","stroke-opacity":.28,"stroke-width":.85};
- for(let j=0;j<=3;j++){const y=j*Y/3;for(let i=0;i<=7;i++)line([i*X/7,y,0],[i*X/7,y,Z],grid);for(let k=0;k<=4;k++)line([0,y,k*Z/4],[X,y,k*Z/4],grid)}
- for(let i=0;i<=7;i++)for(let k=0;k<=4;k++)line([i*X/7,0,k*Z/4],[i*X/7,Y,k*Z/4],{...grid,"stroke-opacity":.18});
- for(let j=0;j<3;j++)for(let i=0;i<7;i++)for(let k=0;k<4;k++){
- const v=C(i,j,k),q=pr(v);const active=state.layer===-1||state.layer===j;const n=append(svg,"circle",{cx:q[0],cy:q[1],r:3,fill:palette[j].edge,"fill-opacity":active?.36:.06,stroke:"#fff","stroke-width":.7,style:"cursor:pointer","data-cell":i+","+j+","+k});
- const title=append(n,"title",{},cognition[i]+" · "+domain[j]+" · "+collab[k]);
+function render(){const pr=projection();S.replaceChildren();
+ function line(a,b,attrs={}){const p=pr(a),q=pr(b);return add("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"#b7c7cb","stroke-width":1,...attrs})}
+ function poly(ps,attrs){return add("polygon",{points:ps.map(p=>pr(p).slice(0,2).join(",")).join(" "),...attrs})}
+ function label(p,t,dx,dy,attrs={}){let q=pr(p);return add("text",{x:q[0]+dx,y:q[1]+dy,"text-anchor":"middle","font-size":20,"font-weight":600,fill:dark,"paint-order":"stroke",stroke:"#fff","stroke-width":4,"stroke-linejoin":"round",...attrs},t)}
+ // Only three parallel grids. No trajectories or imposed ordering of the domains.
+ const layers=[0,1,2].sort((a,b)=>pr([X/2,y(a),Z/2])[2]-pr([X/2,y(b),Z/2])[2]);
+ for(const j of layers){let v=y(j),visible=state.layer===-1||state.layer===j,selected=state.j===j;
+ poly([[0,v,0],[X,v,0],[X,v,Z],[0,v,Z]],{fill:colors[j],"fill-opacity":visible?(selected?.17:.10):.025,stroke:colors[j],"stroke-opacity":visible?.78:.2,"stroke-width":selected?1.7:1});
+ for(let i=1;i<7;i++)line([i*X/7,v,0],[i*X/7,v,Z],{stroke:colors[j],"stroke-opacity":visible?.38:.09});
+ for(let k=1;k<4;k++)line([0,v,k*Z/4],[X,v,k*Z/4],{stroke:colors[j],"stroke-opacity":visible?.38:.09});
+ if(visible){for(let i=0;i<7;i++)for(let k=0;k<4;k++){const q=pr(cell(i,j,k));add("circle",{cx:q[0],cy:q[1],r:3.4,fill:colors[j],"fill-opacity":.45,stroke:"#fff","stroke-width":.7,"data-cell":i+","+j+","+k,style:"cursor:pointer"});add("circle",{cx:q[0],cy:q[1],r:9,fill:"transparent","data-cell":i+","+j+","+k,style:"cursor:pointer"})}}
  }
- // Paths are explicit examples, not stages of individual development.
- function trajectory(arr,color,id,width,dots=true){
- const points=arr.map(pr);let d="M"+points[0][0]+","+points[0][1];
- for(let i=0;i<points.length-1;i++){let p0=points[Math.max(0,i-1)],p1=points[i],p2=points[i+1],p3=points[Math.min(points.length-1,i+2)];
- let c1=[p1[0]+(p2[0]-p0[0])/7,p1[1]+(p2[1]-p0[1])/7],c2=[p2[0]-(p3[0]-p1[0])/7,p2[1]-(p3[1]-p1[1])/7];d+=" C"+c1.join(",")+" "+c2.join(",")+" "+p2.slice(0,2).join(",");
- }
- append(svg,"path",{d,stroke:"#fff","stroke-width":width+4,"stroke-opacity":.85,fill:"none","stroke-linecap":"round","stroke-linejoin":"round"});
- append(svg,"path",{d,stroke:color,"stroke-width":width,fill:"none","stroke-linecap":"round","stroke-linejoin":"round","marker-end":"url(#"+id+")"});
- if(dots)points.slice(0,-1).forEach(q=>append(svg,"circle",{cx:q[0],cy:q[1],r:5.5,fill:color,stroke:"#fff","stroke-width":2}));
- }
- if(state.paths){if(state.layer===-1){trajectory(pathA,"#d49828","orange",4.3);trajectory(pathB,"#367eb4","blue",3.6,false);trajectory(pathC,"#8a6aa8","purple",3.8,false)}else{const flat=pathA.map(v=>[v[0],(state.layer+.5)*Y/3,v[2]]);trajectory(flat,"#d49828","orange",4);const loop=pathB.map(v=>[v[0],(state.layer+.5)*Y/3,v[2]]);trajectory(loop,"#367eb4","blue",3,false)}}
- // Dark axes and readable outside labels.
- const axis={stroke:"#344e62","stroke-width":2.5,"marker-end":"url(#axis)"};
- line([0,0,0],[X+.26,0,0],axis);line([0,0,0],[0,Y+.25,0],axis);line([X,0,0],[X,0,Z+.3],axis);
- for(let i=0;i<7;i++){let p=[(i+.5)*X/7,0,0];line(p,[p[0],-.09,0],{stroke:"#344e62","stroke-width":1.4});label(p,cognition[i],0,28,{"font-size":19,"font-weight":750})}
- for(let j=0;j<3;j++){let p=[0,(j+.5)*Y/3,0];let q=pr(p);const g=append(svg,"g",{});append(g,"rect",{x:q[0]-80,y:q[1]-15,width:64,height:30,rx:5,fill:palette[j].edge,"fill-opacity":state.layer===-1||state.layer===j?.95:.27});append(g,"text",{x:q[0]-48,y:q[1]+6,"text-anchor":"middle","font-size":19,"font-weight":750,fill:"#fff"},domain[j])}
- for(let k=0;k<4;k++){let p=[X,0,(k+.5)*Z/4];line(p,[X+.1,0,p[2]],{stroke:"#344e62","stroke-width":1.5});label(p,collab[k],17,8,{"font-size":18,"font-weight":750,"text-anchor":"start"})}
- label([X/2,0,0],"사고 활동",0,64,{"font-size":25,"font-weight":800});
- label([0,Y,0],"성장 영역",-47,-27,{"font-size":20,"font-weight":800});
- label([X,0,Z],"인간–AI 상호작용",20,-22,{"font-size":19,"font-weight":800,"text-anchor":"start"});
- if(state.selected){const [i,j,k]=state.selected,q=pr(C(i,j,k));append(svg,"circle",{cx:q[0],cy:q[1],r:10,fill:"#fff","fill-opacity":.95,stroke:palette[j].edge,"stroke-width":3});append(svg,"circle",{cx:q[0],cy:q[1],r:4,fill:palette[j].edge})}
- $("status").textContent=(state.layer===-1?"전체 영역":domain[state.layer]+" 영역")+" · "+Math.round(state.zoom*100)+"%";
+ // One vertical reference connects the same cognitive/interaction combination across domains.
+ const pt=cell(state.i,state.j,state.k), xx=pt[0],zz=pt[2],v=pt[1];
+ if(state.layer===-1){line([xx,y(0),zz],[xx,y(2),zz],{stroke:accent,"stroke-width":2,"stroke-dasharray":"5 5","stroke-opacity":.7});for(let j=0;j<3;j++)if(j!==state.j){let q=pr([xx,y(j),zz]);add("circle",{cx:q[0],cy:q[1],r:5,fill:"#fff",stroke:accent,"stroke-width":1.5})}}
+ const x0=state.i*X/7,z0=state.k*Z/4;
+ poly([[x0,v,z0],[x0+X/7,v,z0],[x0+X/7,v,z0+Z/4],[x0,v,z0+Z/4]],{fill:accent,"fill-opacity":.28,stroke:accent,"stroke-width":1.9});
+ line([xx,v,0],[xx,v,zz],{stroke:accent,"stroke-width":1.8,"stroke-dasharray":"4 3"});line([X,v,zz],[xx,v,zz],{stroke:accent,"stroke-width":1.8,"stroke-dasharray":"4 3"});
+ let p=pr(pt);add("circle",{cx:p[0],cy:p[1],r:9,fill:"#fff",stroke:accent,"stroke-width":2.5,"data-cell":state.i+","+state.j+","+state.k});add("circle",{cx:p[0],cy:p[1],r:4.5,fill:accent,"data-cell":state.i+","+state.j+","+state.k});
+ // Outside labels; no arrows implying a quantitative or temporal scale.
+ const base=y(0);
+ line([0,base,0],[X,base,0],{stroke:dark,"stroke-width":1.9});
+ line([X,base,0],[X,base,Z],{stroke:dark,"stroke-width":1.9});
+ for(let i=0;i<7;i++)label([(i+.5)*X/7,base,0],names[i],0,29,{"font-size":19,fill:i===state.i?accent:dark,"font-weight":i===state.i?800:600});
+ for(let k=0;k<4;k++)label([X,base,(k+.5)*Z/4],phases[k],16,5,{"text-anchor":"start","font-size":19,fill:k===state.k?accent:dark,"font-weight":k===state.k?800:600});
+ for(let j=0;j<3;j++){const q=pr([0,y(j),0]);let active=state.j===j;add("rect",{x:q[0]-75,y:q[1]-15,width:61,height:30,rx:4,fill:colors[j],"fill-opacity":active?.95:.18});add("text",{x:q[0]-44.5,y:q[1]+6,"text-anchor":"middle","font-size":19,"font-weight":active?750:600,fill:active?"#fff":dark},domains[j])}
+ label([X/2,base,0],"인지 활동",0,67,{"font-size":24,"font-weight":750});
+ label([0,y(2),0],"성과 영역",-41,-29,{"font-size":19,"font-weight":750});
+ label([X,base,Z],"협력 과정",16,-22,{"font-size":21,"font-weight":750,"text-anchor":"start"});
+ $("cognition").value=state.i;$("domain").value=state.j;$("interaction").value=state.k;
+ const example=examples[[state.i,state.j,state.k].join(",")];$("desc").textContent=example?"관찰 예: "+example:"선택한 좌표의 관찰 항목을 설계할 수 있습니다.";
 }
-function selectLayer(i){state.layer=i;state.selected=null;$("selection").hidden=true;document.querySelectorAll("[data-layer]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.layer===i)));render()}
-document.querySelectorAll("[data-layer]").forEach(b=>b.addEventListener("click",()=>selectLayer(+b.dataset.layer)));
-$("paths").addEventListener("click",()=>{state.paths=!state.paths;$("paths").setAttribute("aria-pressed",String(state.paths));render()});
-function zoom(f){state.zoom=clamp(state.zoom*f,.7,1.45);render()}
-$("zoomIn").onclick=()=>zoom(1.12);$("zoomOut").onclick=()=>zoom(1/1.12);
-$("reset").onclick=()=>{Object.assign(state,{yaw:24,elev:23,zoom:1,layer:-1,paths:true,selected:null});$("paths").setAttribute("aria-pressed","true");selectLayer(-1)};
-let drag=null;
-svg.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;drag={x:e.clientX,y:e.clientY,yaw:state.yaw,elev:state.elev,cell:e.target.getAttribute("data-cell"),moved:false};svg.setPointerCapture(e.pointerId);svg.classList.add("dragging")});
-svg.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;if(drag.moved){state.yaw=clamp(drag.yaw+dx*.19,8,67);state.elev=clamp(drag.elev-dy*.16,12,55);render()}});
-function finish(e){if(drag&&!drag.moved&&drag.cell){state.selected=drag.cell.split(",").map(Number);const [i,j,k]=state.selected;$("selection").textContent=cognition[i]+" × "+domain[j]+" × "+collab[k];$("selection").hidden=false;render()}drag=null;svg.classList.remove("dragging")}
-svg.addEventListener("pointerup",finish);svg.addEventListener("pointercancel",()=>{drag=null;svg.classList.remove("dragging")});
-svg.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0011))},{passive:false});
-svg.addEventListener("keydown",e=>{let ok=true;switch(e.key){case"ArrowLeft":state.yaw=clamp(state.yaw-3,8,67);break;case"ArrowRight":state.yaw=clamp(state.yaw+3,8,67);break;case"ArrowUp":state.elev=clamp(state.elev+3,12,55);break;case"ArrowDown":state.elev=clamp(state.elev-3,12,55);break;case"+":case"=":zoom(1.12);break;case"-":zoom(1/1.12);break;case"Escape":state.selected=null;$("selection").hidden=true;break;default:ok=false}if(ok){e.preventDefault();render()}});
-render();
-</script>
-</body></html>
+function update(i,j,k){state.i=i;state.j=j;state.k=k;if(state.layer!==-1&&state.layer!==j){state.layer=j;sync()}render()}
+function sync(){document.querySelectorAll("[data-layer]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.layer===state.layer)))}
+for(const [id,list,key]of [["cognition",names,"i"],["domain",domains,"j"],["interaction",phases,"k"]]){list.forEach((t,i)=>{let o=document.createElement("option");o.value=i;o.textContent=t;$(id).appendChild(o)});$(id).onchange=()=>{state[key]=+$(id).value;if(state.layer!==-1&&key==="j"){state.layer=state.j;sync()}render()}}
+document.querySelectorAll("[data-layer]").forEach(b=>b.onclick=()=>{state.layer=+b.dataset.layer;if(state.layer!==-1)state.j=state.layer;sync();render()});
+$("reset").onclick=()=>{Object.assign(state,{yaw:26,pitch:24,zoom:1,layer:-1,i:3,j:1,k:2});sync();render()};
+let drag=null;S.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;drag={x:e.clientX,y:e.clientY,a:state.yaw,b:state.pitch,m:false,c:e.target.getAttribute("data-cell")};S.setPointerCapture(e.pointerId);S.classList.add("drag")});
+S.addEventListener("pointermove",e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.m=true;if(drag.m){state.yaw=clamp(drag.a+dx*.18,10,65);state.pitch=clamp(drag.b-dy*.17,14,55);render()}});
+S.addEventListener("pointerup",()=>{if(drag&&!drag.m&&drag.c)update(...drag.c.split(",").map(Number));drag=null;S.classList.remove("drag")});
+S.addEventListener("pointercancel",()=>{drag=null;S.classList.remove("drag")});
+S.addEventListener("wheel",e=>{e.preventDefault();state.zoom=clamp(state.zoom*Math.exp(-e.deltaY*.001),.75,1.25);render()},{passive:false});
+S.addEventListener("keydown",e=>{switch(e.key){case"ArrowLeft":state.yaw=clamp(state.yaw-3,10,65);break;case"ArrowRight":state.yaw=clamp(state.yaw+3,10,65);break;case"ArrowUp":state.pitch=clamp(state.pitch+3,14,55);break;case"ArrowDown":state.pitch=clamp(state.pitch-3,14,55);break;case"+":case"=":state.zoom=clamp(state.zoom*1.1,.75,1.25);break;case"-":state.zoom=clamp(state.zoom/1.1,.75,1.25);break;default:return}e.preventDefault();render()});render();
+</script></body></html>

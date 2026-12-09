@@ -455,17 +455,6 @@
     "img": "shots/multipleproto.webp"
   },
   {
-    "id": "mathquiz",
-    "title": "기분 수학 퀴즈 채팅",
-    "line": "기분을 고르고 수학 퀴즈를 푸는 채팅",
-    "grade": "",
-    "subject": "수학",
-    "type": "site",
-    "group": "실험·옛 작업",
-    "url": "https://emelmusekor.github.io/260101_mathquiz/",
-    "img": "shots/mathquiz.webp"
-  },
-  {
     "id": "word-defense",
     "title": "워드 디펜스",
     "line": "낱말을 맞혀 포탑을 세우고 마을을 지키는 게임",

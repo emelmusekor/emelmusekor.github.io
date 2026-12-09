@@ -598,17 +598,6 @@
     "img": "shots/AIwebapp_260618.webp"
   },
   {
-    "id": "minimini_chatserver",
-    "title": "실시간 채팅 시제품",
-    "line": "서버에 연결해 대화하는 채팅 실험.",
-    "grade": "",
-    "subject": "코딩/AI",
-    "type": "site",
-    "group": "실험·옛 작업",
-    "url": "https://emelmusekor.github.io/minimini_chatserver/",
-    "img": "shots/minimini_chatserver.webp"
-  },
-  {
     "id": "pentomino-calendar",
     "title": "펜토미노 달력 2027",
     "line": "조각을 맞춰 오늘 날짜만 남기는 365일 달력 퍼즐.",

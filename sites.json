@@ -543,17 +543,6 @@
     "img": "shots/CV.webp"
   },
   {
-    "id": "UN_AIbook_260710",
-    "title": "AI교육 2.0 교수학습 플랫폼",
-    "line": "AI 기초 교과서의 교육과정·실습을 담은 웹 프로토타입.",
-    "grade": "",
-    "subject": "코딩/AI",
-    "type": "site",
-    "group": "실험·옛 작업",
-    "url": "https://emelmusekor.github.io/UN_AIbook_260710/",
-    "img": "shots/UN_AIbook_260710.webp"
-  },
-  {
     "id": "260309AIED2.0",
     "title": "AI교육 2.0",
     "line": "AI교육 2.0의 개념과 모형, 보고서·책·워크북·논문을 모은 사이트.",

@@ -488,6 +488,17 @@
   "img": "shots/ai-textbook-grade1.webp"
  },
  {
+  "id": "261211cn",
+  "title": "내 에이전트 만들기",
+  "line": "하루 동안 개인 에이전트 하나를 완성하는 실습 자료.",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "자료 사이트",
+  "url": "https://emelmusekor.github.io/261211cn/",
+  "img": "shots/261211cn.webp"
+ },
+ {
   "id": "261028gm",
   "title": "수업을 만드는 다섯 걸음",
   "line": "브라우저에게 일을 맡겨 보며 수업을 만드는 연수 자료.",

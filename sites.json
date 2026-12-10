@@ -532,17 +532,6 @@
     "img": "shots/anyang-ghs-admin-agents.webp"
   },
   {
-    "id": "CV",
-    "title": "학술 이력",
-    "line": "연구와 강의 이력을 정리한 페이지.",
-    "grade": "",
-    "subject": "기타",
-    "type": "site",
-    "group": "자료 사이트",
-    "url": "https://emelmusekor.github.io/CV/",
-    "img": "shots/CV.webp"
-  },
-  {
     "id": "260309AIED2.0",
     "title": "AI교육 2.0",
     "line": "AI교육 2.0의 개념과 모형, 보고서·책·워크북·논문을 모은 사이트.",

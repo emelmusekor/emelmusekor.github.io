@@ -607,5 +607,16 @@
   "group": "게임",
   "url": "https://emelmusekor.github.io/job-tycoon/",
   "img": "shots/job-tycoon.webp"
+ },
+ {
+  "id": "hoseo-ride",
+  "title": "호서 라이더",
+  "line": "대학 캠퍼스와 동네를 자전거로 달리는 3D 게임.",
+  "grade": "",
+  "subject": "안전",
+  "type": "game",
+  "group": "게임",
+  "url": "https://emelmusekor.github.io/hoseo-ride/",
+  "img": "shots/hoseo-ride.webp"
  }
 ]

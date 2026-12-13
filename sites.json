@@ -599,13 +599,13 @@
  },
  {
   "id": "job-tycoon",
-  "title": "잡 타이쿤",
-  "line": "교사·연구자·분석실 사원·프리랜서 강사 중 하나를 골라 1년차부터 경력을 쌓는 도트 경영 게임. 딜레마 선택, 직업 용어 도감, 자동 진행.",
+  "title": "N년차",
+  "line": "교사·연구자·반도체 분석실·강사·1인 개발자 중 하나를 골라 1년차부터 경력을 키워 가는 도트 성장 게임. 딜레마 선택, 직업 용어 도감, 자동 진행.",
   "grade": "고등~성인",
   "subject": "기타",
   "type": "game",
   "group": "게임",
-  "url": "https://emelmusekor.github.io/job-tycoon/",
+  "url": "https://emelmusekor.github.io/nth/",
   "img": "shots/job-tycoon.webp"
  },
  {

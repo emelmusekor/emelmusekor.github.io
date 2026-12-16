@@ -618,5 +618,49 @@
   "group": "게임",
   "url": "https://emelmusekor.github.io/hoseo-ride/",
   "img": "shots/hoseo-ride.webp"
+ },
+ {
+  "id": "moai",
+  "title": "몸으로 만나는 AI",
+  "line": "카메라 앞에서 움직이며 AI와 친해지는 체험.",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "교육용 웹앱",
+  "url": "https://moai.bety.kr/",
+  "img": "shots/moai.webp"
+ },
+ {
+  "id": "aimingup",
+  "title": "에이밍업",
+  "line": "AI에게 말로 일을 시켜 보는 게임 6종.",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "교육용 웹앱",
+  "url": "https://aimingup.rewond.com/",
+  "img": "shots/aimingup.webp"
+ },
+ {
+  "id": "aideme",
+  "title": "에이드미",
+  "line": "AI에게 말로 표·문서·SNS를 만들어 보는 체험.",
+  "grade": "",
+  "subject": "코딩/AI",
+  "type": "site",
+  "group": "교육용 웹앱",
+  "url": "https://aideme.rewond.com/",
+  "img": "shots/aideme.webp"
+ },
+ {
+  "id": "neobank",
+  "title": "네오뱅크",
+  "line": "보상·저축·소비를 겪어 보는 학급 화폐.",
+  "grade": "",
+  "subject": "기타",
+  "type": "site",
+  "group": "교육용 웹앱",
+  "url": "https://neobank.rewond.com/",
+  "img": "shots/neobank.webp"
  }
 ]

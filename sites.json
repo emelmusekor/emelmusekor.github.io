@@ -662,5 +662,49 @@
   "group": "교육용 웹앱",
   "url": "https://neobank.rewond.com/",
   "img": "shots/neobank.webp"
+ },
+ {
+  "id": "word-blocks",
+  "title": "단어 블록",
+  "line": "블록을 옮겨 영어 짝을 붙여 터뜨리는 게임.",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/word-blocks/",
+  "img": "shots/word-blocks.webp"
+ },
+ {
+  "id": "spell-shooter",
+  "title": "스펠링 슈터",
+  "line": "단어를 듣고 글자를 차례로 쏘는 슈팅 게임.",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/spell-shooter/",
+  "img": "shots/spell-shooter.webp"
+ },
+ {
+  "id": "sentence-breakout",
+  "title": "문장 벽돌깨기",
+  "line": "공을 튕겨 문장 낱말 벽돌을 차례로 깨는 게임.",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/sentence-breakout/",
+  "img": "shots/sentence-breakout.webp"
+ },
+ {
+  "id": "word-pinball",
+  "title": "핀볼 퀴즈",
+  "line": "공을 영어 정답 구멍에 넣는 핀볼 게임.",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/word-pinball/",
+  "img": "shots/word-pinball.webp"
  }
 ]

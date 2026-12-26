@@ -301,6 +301,17 @@
   "img": "shots/play.webp"
  },
  {
+  "id": "live-battle",
+  "title": "영어 반 대결",
+  "line": "반 전체가 같은 영어 게임을 동시에 겨루고 TV로 순위를 보는 선생님 화면",
+  "grade": "4·6학년",
+  "subject": "영어",
+  "type": "game",
+  "group": "수업 게임",
+  "url": "https://emelmusekor.github.io/play/live/",
+  "img": "shots/live-battle.webp"
+ },
+ {
   "id": "ai-paradigm-game",
   "title": "AI 패러다임: 연구망 전쟁",
   "line": "카드로 AI 발전사의 사건을 완성하는 게임",

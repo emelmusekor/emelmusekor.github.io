@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>emelmuse · 개발 허브</title>
 <meta name="description" content="수업 게임, 교육용 웹앱, 자료 사이트 모음">
+<meta property="og:type" content="website">
+<meta property="og:title" content="emelmuse · 개발 허브">
+<meta property="og:description" content="수업 게임, 교육용 웹앱, 자료 사이트 모음">
+<meta property="og:image" content="https://emelmusekor.github.io/shots/english3d-l1.webp">
+<meta property="og:url" content="https://emelmusekor.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0d0e'/%3E%3Cg fill='%23ececea'%3E%3Crect x='6' y='7' width='9' height='7'/%3E%3Crect x='17' y='7' width='9' height='7' opacity='.6'/%3E%3Crect x='6' y='18' width='9' height='7' opacity='.6'/%3E%3Crect x='17' y='18' width='9' height='7'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -32,7 +38,7 @@ main{padding:0 0 64px}
 .chip{appearance:none;border:0;background:none;color:var(--sub);font:inherit;font-size:15px;line-height:1.2;min-height:40px;padding:6px 12px;border-radius:2px;cursor:pointer;white-space:nowrap}
 .chip:hover{color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
-.chip small{opacity:.65;margin-left:5px;font-size:12px}
+.chip small{opacity:.88;margin-left:5px;font-size:12px}
 .count{font-size:13px;color:var(--sub);margin-left:auto;white-space:nowrap}
 h2{font-size:17px;font-weight:700;margin:0 0 18px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
 h2 small{font-weight:400;font-size:13px;color:var(--sub)}
@@ -84,7 +90,7 @@ header .wrap{padding-top:28px;padding-bottom:18px}
 <body>
 <header><div class="wrap">
   <div><p class="who">emelmuse</p><h1>수업에서 쓰는 게임과 자료</h1></div>
-  <div class="sbox"><input class="search" id="q" type="search" placeholder="이름 검색" aria-label="이름 검색" autocomplete="off"><button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>&times;</button></div>
+  <div class="sbox"><input class="search" id="q" type="search" placeholder="이름·교과·학년 검색" aria-label="이름·교과·학년 검색" autocomplete="off"><button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>&times;</button></div>
 </div></header>
 <main class="wrap">
   <div class="filters" id="filters"></div>
@@ -107,8 +113,21 @@ header .wrap{padding-top:28px;padding-bottom:18px}
       '<span class="shot"><img src="'+esc(d.img)+'" alt="" width="960" height="540" decoding="async"'+(lazy?' loading="lazy"':' fetchpriority="high"')+'></span>'+
       '<div class="body"><h3>'+esc(d.title)+'</h3><p>'+esc(d.line)+'</p><span class="meta">'+meta+'</span></div></a>';
   }
+  /* 띄어 쓴 낱말이 모두 들어 있으면 찾은 것으로. 이름·설명·교과·학년·묶음에서 찾고 띄어쓰기는 안 가려요 */
+  function words(d){
+    var t=(d.title+' '+d.line+' '+(d.subject||'')+' '+grades(d.grade||'')+' '+gname(d)).toLowerCase().replace(/\s+/g,'');
+    return f.q.split(/\s+/).every(function(w){return t.indexOf(w)>=0});
+  }
+  /* '초5~중', '3~6학년' 같은 학년 표시를 '5학년 초5 중학생'처럼 풀어요 */
+  function grades(g){
+    var s=g,m=/([1-6])~([1-6])/.exec(g),a=[],i;
+    if(m)for(i=+m[1];i<=+m[2];i++)a.push(i);else{(g.match(/[1-6]/g)||[]).forEach(function(x){a.push(+x)});if(/초[1-6]~/.test(g))for(i=a[0]+1;i<=6;i++)a.push(i)}
+    if(a.length||/^초/.test(g))s+=' 초등';a.forEach(function(x){s+=' '+x+'학년 초'+x});
+    if(/중/.test(g)||/초~고/.test(g))s+=' 중학생 중등';if(/고/.test(g))s+=' 고등학생';
+    return s;
+  }
   function matches(d,skip){
-    return (skip==='subject'||f.subject==='전체'||d.subject===f.subject)&&(skip==='group'||f.group==='전체'||gname(d)===f.group)&&(f.q===''||(d.title+' '+d.line).toLowerCase().indexOf(f.q)>=0);
+    return (skip==='subject'||f.subject==='전체'||d.subject===f.subject)&&(skip==='group'||f.group==='전체'||gname(d)===f.group)&&words(d);
   }
   function n(k,v){return data.filter(function(d){return matches(d,k)&&(v==='전체'||(k==='group'?gname(d):d[k])===v)}).length}
   function btn(k,v){return '<button class="chip" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+(f[k]===v)+'">'+esc(v)+'<small>'+n(k,v)+'</small></button>'}

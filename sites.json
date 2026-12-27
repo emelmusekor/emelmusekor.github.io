@@ -739,5 +739,16 @@
   "group": "자료 사이트",
   "url": "https://emelmusekor.github.io/hyatt-resort-points/",
   "img": "shots/hyatt-points.webp"
+ },
+ {
+  "id": "sunrise-2027",
+  "title": "2027 새해 일출 비교",
+  "line": "산과 바다 일출 15곳을 사진과 예보로 비교하는 표.",
+  "grade": "",
+  "subject": "기타",
+  "type": "site",
+  "group": "자료 사이트",
+  "url": "https://emelmusekor.github.io/sunrise-2027/",
+  "img": "shots/sunrise-2027.webp"
  }
 ]

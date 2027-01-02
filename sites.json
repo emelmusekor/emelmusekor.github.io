@@ -109,7 +109,13 @@
   "type": "game",
   "group": "수업 게임",
   "url": "https://emelmusekor.github.io/play/",
-  "img": "shots/play.webp"
+  "img": "shots/play.webp",
+  "more": [
+   [
+    "단원 QR 만들기",
+    "https://emelmusekor.github.io/play/qr.html"
+   ]
+  ]
  },
  {
   "id": "math-island",

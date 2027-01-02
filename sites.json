@@ -163,7 +163,13 @@
   "url": "https://emelmusekor.github.io/korea-delivery/",
   "img": "shots/korea-delivery.webp",
   "group": "수업 게임",
-  "tags": "지도 국토 지리 광역시"
+  "tags": "지도 국토 지리 광역시",
+  "more": [
+   [
+    "선생님 화면",
+    "https://emelmusekor.github.io/korea-delivery/teacher.html"
+   ]
+  ]
  },
  {
   "id": "circuit-rescue",
@@ -175,7 +181,13 @@
   "group": "수업 게임",
   "url": "https://emelmusekor.github.io/circuit-rescue/",
   "img": "shots/circuit-rescue.webp",
-  "tags": "전기 전구 전지"
+  "tags": "전기 전구 전지",
+  "more": [
+   [
+    "선생님 화면",
+    "https://emelmusekor.github.io/circuit-rescue/teacher.html"
+   ]
+  ]
  },
  {
   "id": "multipleproto",
@@ -571,8 +583,8 @@
  {
   "id": "interative-challenge",
   "title": "AI 교육과정 5×5 매트릭스",
-  "line": "AI 교육 내용을 5×5 표로 정리하고 칸마다 활동을 넣은 화면",
-  "grade": "교사",
+  "line": "AI 교육 내용을 담은 5×5 표에서 칸마다 퍼즐을 푸는 활동 모음",
+  "grade": "초등·교사",
   "subject": "코딩/AI",
   "type": "site",
   "group": "교육용 웹앱",

@@ -25,7 +25,7 @@
  {
   "id": "safety3d",
   "title": "현장체험 안전 길잡이 3D",
-  "line": "지하철과 길을 미리 걸어 보며 체험학습 안전 수칙을 익히는 게임",
+  "line": "지하철과 길을 미리 걸어 보며 안전 수칙을 익히는 게임",
   "grade": "초등",
   "subject": "안전",
   "type": "game",
@@ -127,7 +127,13 @@
   "url": "https://emelmusekor.github.io/math-island/",
   "img": "shots/math-island.webp",
   "group": "수업 게임",
-  "tags": "덧셈 뺄셈 곱셈 나눗셈"
+  "tags": "덧셈 뺄셈 곱셈 나눗셈",
+  "more": [
+   [
+    "선생님 화면",
+    "https://emelmusekor.github.io/math-island/teacher.html"
+   ]
+  ]
  },
  {
   "id": "robot-courier",
@@ -139,7 +145,13 @@
   "url": "https://emelmusekor.github.io/robot-courier/",
   "img": "shots/robot-courier.webp",
   "group": "수업 게임",
-  "tags": "순차 반복 선택 함수 블록코딩"
+  "tags": "순차 반복 선택 함수 블록코딩",
+  "more": [
+   [
+    "선생님 화면",
+    "https://emelmusekor.github.io/robot-courier/teacher.html"
+   ]
+  ]
  },
  {
   "id": "korea-delivery",
@@ -393,7 +405,7 @@
  {
   "id": "ai-paradigm-game",
   "title": "AI 패러다임: 연구망 전쟁",
-  "line": "카드로 AI 역사의 사건을 완성하는 전략 게임",
+  "line": "카드를 내어 AI 역사의 사건 우표를 모으는 전략 카드 게임",
   "grade": "고등~성인",
   "subject": "코딩/AI",
   "type": "game",
@@ -426,7 +438,7 @@
  {
   "id": "AIwebapp_260618",
   "title": "AI 학습 실험실",
-  "line": "숫자 인식, 신경망, 미로 탐색 같은 AI의 계산을 직접 움직여 보는 실험 11개",
+  "line": "신경망과 미로 탐색 같은 AI의 계산을 직접 움직여 보는 실험",
   "grade": "초5~고",
   "subject": "코딩/AI",
   "type": "site",
